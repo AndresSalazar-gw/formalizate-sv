@@ -1,69 +1,121 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Check, Clock3, FileText, MapPin } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { IconoInstitucion } from "@/components/institucion";
+import { cn } from "@/lib/utils";
+
+const EJEMPLO = [
+  { inst: "Hacienda", titulo: "NIT y NRC", hecho: true },
+  { inst: "CNR", titulo: "Matrícula de empresa", hecho: true },
+  { inst: "Alcaldía", titulo: "Registro en la alcaldía", hecho: false },
+  { inst: "Hacienda", titulo: "Facturación electrónica", hecho: false },
+  { inst: "ISSS", titulo: "Inscripción patronal", hecho: false },
+  { inst: "AFP", titulo: "Registro de empleador", hecho: false },
+  { inst: "Ministerio de Trabajo", titulo: "Registro de establecimiento", hecho: false },
+  { inst: "MINSAL", titulo: "Permiso sanitario", hecho: false },
+];
+
+const INSTITUCIONES = ["Hacienda", "CNR", "Alcaldía", "ISSS", "AFP", "Ministerio de Trabajo", "MINSAL", "Notario"];
+
+const COMO = [
+  { icon: FileText, titulo: "Respondé 5 preguntas", texto: "Tipo de negocio, municipio, si tenés empleados y si vendés comida o productos de salud." },
+  { icon: MapPin, titulo: "Recibí tu ruta", texto: "Los trámites que te tocan, en orden, con la institución y los documentos de cada uno." },
+  { icon: Clock3, titulo: "Avanzá a tu ritmo", texto: "Marcá lo que ya hiciste y consultá al asesor cuando tengás dudas." },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="space-y-20">
+      <section className="grid items-center gap-10 md:grid-cols-[1.1fr_1fr]">
+        <div>
+          <p className="text-sm font-medium text-brand">Para emprendedores y MYPES de El Salvador</p>
+          <h1 className="mt-3 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+            Formalizá tu negocio, trámite por trámite.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            Te decimos qué trámites te tocan, en qué orden, dónde se hacen y qué papeles llevar. Una pupusería con
+            empleados, por ejemplo, completa su ruta en 8 pasos.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/diagnostico" className={cn(buttonVariants({ size: "lg" }), "h-11 px-5 text-[15px]")}>
+              Empezar mi ruta
+              <ArrowRight className="size-4" strokeWidth={1.75} />
+            </Link>
+            <span className="text-sm text-muted-foreground">Gratis · 2 minutos · sin crear cuenta</span>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-border bg-white">
+          <div className="flex items-center justify-between border-b border-border px-5 py-3">
+            <p className="text-sm font-medium">Ruta de ejemplo · Pupusería con empleados</p>
+            <p className="text-xs tabular-nums text-muted-foreground">2 de 8</p>
+          </div>
+          <ol className="divide-y divide-border">
+            {EJEMPLO.map((p, i) => (
+              <li key={i} className="flex items-center gap-3 px-5 py-2.5 text-sm">
+                <span
+                  className={cn(
+                    "grid size-5 shrink-0 place-items-center rounded-full border text-[11px] tabular-nums",
+                    p.hecho ? "border-brand bg-brand text-white" : "border-input text-muted-foreground"
+                  )}
+                >
+                  {p.hecho ? <Check className="size-3" strokeWidth={2.5} /> : i + 1}
+                </span>
+                <span className={cn("flex-1", p.hecho && "text-muted-foreground line-through")}>{p.titulo}</span>
+                <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <IconoInstitucion nombre={p.inst} className="size-3.5" />
+                  <span className="hidden sm:inline">{p.inst}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
+        <div className="bg-white p-6">
+          <p className="text-4xl font-semibold tabular-nums tracking-tight text-brand">~80 %</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            de los emprendimientos en El Salvador opera en la informalidad: sin acceso a crédito formal, contratos con
+            empresas grandes ni compras públicas.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="bg-white p-6">
+          <p className="text-4xl font-semibold tabular-nums tracking-tight text-brand">8</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            instituciones distintas pueden intervenir en el proceso, cada una con su propia ventanilla y requisitos. Nadie
+            te dice en qué orden ir.
+          </p>
         </div>
-      </main>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold tracking-tight">Cómo funciona</h2>
+        <div className="mt-6 grid gap-8 sm:grid-cols-3">
+          {COMO.map(({ icon: Icon, titulo, texto }, i) => (
+            <div key={titulo}>
+              <div className="flex items-center gap-2 text-brand">
+                <Icon className="size-5" strokeWidth={1.5} />
+                <span className="text-xs font-medium tabular-nums">0{i + 1}</span>
+              </div>
+              <h3 className="mt-3 font-medium">{titulo}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{texto}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t border-border pt-10">
+        <h2 className="text-sm font-medium text-muted-foreground">Trámites que cubre la ruta</h2>
+        <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+          {INSTITUCIONES.map((i) => (
+            <li key={i} className="flex items-center gap-2 text-sm">
+              <IconoInstitucion nombre={i} className="text-brand" />
+              {i}
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }
