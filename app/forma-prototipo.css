@@ -1,0 +1,267 @@
+/* Estilos del prototipo de Forma (prototype/forma-conversacion.fragment.html).
+   Generado: #forma-simple → .fs-root (clases) y .fs-page (elementos de página),
+   para no afectar las páginas que usan Tailwind. Consume los tokens --forma-*. */
+.fs-root {color-scheme:light dark;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;--bg:light-dark(#f5f7fa,#141c29);--paper:light-dark(#ffffff,#1e2939);--ink:light-dark(#182a43,#f2f6fd);--sub:light-dark(#4e6078,#bdcadd);--line:light-dark(#d6dfeb,#45556c);--green:light-dark(#2458bd,#9abfff);--on-green:light-dark(#ffffff,#13294d);--soft:light-dark(#eaf0fc,#293f61);--warm:light-dark(#eef2f7,#26374f);--radius:20px;--scale:1;color:var(--ink);}
+.fs-root * {box-sizing:border-box;}
+.fs-root .fs-preview {font-size:12px;color:var(--sub);margin:0 0 12px;text-align:center;}
+.fs-root .fs-app {max-width:560px;margin:auto;border:1px solid var(--line);border-radius:28px;background:var(--bg);overflow:hidden;}
+.fs-root .fs-header {display:flex;align-items:center;justify-content:space-between;gap:15px;padding:19px 23px;border-bottom:1px solid var(--line);background:var(--paper);}
+.fs-root .fs-brand {font-size:29px;font-weight:500;letter-spacing:-1.2px;display:flex;align-items:center;gap:8px;}
+.fs-root .fs-mark {display:grid;place-items:center;width:31px;height:34px;border-radius:12px 12px 12px 2px;background:var(--green);color:var(--on-green);font-size:24px;}
+.fs-page button,.fs-page input {font:inherit;}
+.fs-page button {cursor:var(--cursor-interaction,pointer);}
+.fs-page button:focus-visible,.fs-page input:focus-visible,.fs-page a:focus-visible {outline:3px solid var(--green);outline-offset:4px;}
+.fs-root .fs-body {padding:26px 24px;min-height:700px;}
+.fs-page h2 {font-size:calc(31px * var(--scale));font-weight:500;line-height:1.19;letter-spacing:-.7px;margin:0;}
+.fs-page h3 {font-size:calc(22px * var(--scale));font-weight:500;line-height:1.35;letter-spacing:-.3px;margin:0;}
+.fs-page p {font-size:calc(17px * var(--scale));line-height:1.55;margin:13px 0;}
+.fs-root .fs-small {font-size:calc(14px * var(--scale));color:var(--sub);line-height:1.5;}
+.fs-root .fs-kicker {font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--sub);margin:0 0 12px;}
+.fs-root .fs-row {display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.fs-root .fs-between {justify-content:space-between;}
+.fs-root .fs-button {border:1px solid var(--green);background:var(--green);color:var(--on-green);border-radius:14px;min-height:60px;padding:15px 19px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:calc(18px * var(--scale));font-weight:500;text-decoration:none;line-height:1.35;text-align:center;}
+.fs-root .fs-button svg {width:25px;height:25px;flex:none;}
+.fs-root .fs-full {width:100%;}
+.fs-root .fs-secondary {background:var(--paper);color:var(--ink);border-color:var(--line);}
+.fs-root .fs-light {background:var(--on-green);color:var(--green);border-color:var(--on-green);}
+.fs-root .fs-text-button {border:0;background:transparent;color:var(--green);padding:10px 3px;min-height:46px;font-size:calc(16px * var(--scale));display:inline-flex;align-items:center;gap:9px;text-decoration:underline;text-underline-offset:4px;line-height:1.35;}
+.fs-root .fs-listen {border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:100px;min-height:48px;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:16px;}
+.fs-root .fs-listen svg {width:21px;height:21px;}
+.fs-root .fs-stack {display:grid;gap:12px;}
+.fs-root .fs-welcome-icon {width:86px;height:86px;display:grid;place-items:center;border-radius:29px;background:var(--soft);color:var(--green);margin:0 0 22px;}
+.fs-root .fs-welcome-icon svg {width:43px;height:43px;}
+.fs-root .fs-benefits {list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:17px;}
+.fs-root .fs-benefits li {display:flex;gap:13px;align-items:center;font-size:calc(17px * var(--scale));line-height:1.4;}
+.fs-root .fs-benefit-icon {width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:15px;background:var(--soft);color:var(--green);}
+.fs-root .fs-benefit-icon svg {width:24px;height:24px;}
+.fs-root .fs-call-top {display:flex;align-items:center;gap:13px;margin-bottom:22px;}
+.fs-root .fs-avatar {width:57px;height:57px;background:var(--soft);color:var(--green);border-radius:50%;display:grid;place-items:center;flex:none;}
+.fs-root .fs-avatar svg {width:27px;height:27px;}
+.fs-root .fs-call-top p {margin:0;font-size:16px;}
+.fs-root .fs-call-top .fs-small {font-size:13px;}
+.fs-root .fs-question-title {margin-top:20px;}
+.fs-root .fs-progress {display:flex;gap:5px;margin:20px 0 23px;}
+.fs-root .fs-progress span {height:5px;flex:1;background:var(--line);border-radius:3px;}
+.fs-root .fs-progress .done {background:var(--green);}
+.fs-root .fs-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:23px 0;}
+.fs-root .fs-choice {border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:19px 11px;min-height:126px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;font-size:calc(18px * var(--scale));line-height:1.3;position:relative;}
+.fs-root .fs-choice svg {width:38px;height:38px;color:var(--green);}
+.fs-root .fs-choice-num {position:absolute;top:9px;left:11px;font-size:12px;color:var(--sub);}
+.fs-root .fs-choice[aria-pressed="true"] {background:var(--soft);border:2px solid var(--green);padding:18px 10px;}
+.fs-root .fs-choice:last-child:nth-child(odd) {grid-column:1/-1;min-height:90px;flex-direction:row;}
+.fs-root .fs-paused {background:var(--warm);padding:17px;border-radius:var(--radius);margin:20px 0;}
+.fs-root .fs-summary {list-style:none;padding:0;margin:22px 0;display:grid;gap:10px;}
+.fs-root .fs-summary li {display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--line);padding:12px 0;font-size:calc(17px * var(--scale));line-height:1.4;}
+.fs-root .fs-summary svg {width:25px;height:25px;flex:none;color:var(--green);}
+.fs-root .fs-next {background:var(--green);color:var(--on-green);border-radius:var(--radius);padding:23px;margin-top:22px;}
+.fs-root .fs-next .fs-kicker {color:inherit;opacity:.85;}
+.fs-root .fs-next p {font-size:calc(16px * var(--scale));}
+.fs-root .fs-next .fs-button {margin-top:10px;}
+.fs-root .fs-next small {font-size:13px;}
+.fs-root .fs-benefit-box {background:var(--soft);border-radius:var(--radius);padding:19px;margin:18px 0;}
+.fs-root .fs-benefit-box p {margin:7px 0 0;}
+.fs-root .fs-benefit-box .fs-row {font-weight:500;font-size:17px;}
+.fs-root .fs-section {margin-top:28px;}
+.fs-root .fs-contact {padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin:16px 0;}
+.fs-root .fs-contact p {margin:7px 0 15px;font-size:calc(16px * var(--scale));}
+.fs-root .fs-help {padding:21px;background:var(--warm);border-radius:var(--radius);margin:24px 0 0;}
+.fs-root .fs-help .fs-button {font-size:calc(16px * var(--scale));min-height:52px;}
+.fs-root .fs-answer {background:var(--paper);padding:16px;border-radius:12px;margin-top:16px;}
+.fs-root .fs-answer p {margin:0;font-size:calc(17px * var(--scale));}
+.fs-root .fs-answer .fs-listen {margin-top:12px;}
+.fs-root .fs-steps {list-style:none;margin:19px 0;padding:0;}
+.fs-root .fs-steps li {padding:0 0 22px 45px;position:relative;}
+.fs-root .fs-steps li:not(:last-child):before {content:"";position:absolute;top:31px;bottom:0;left:15px;width:1px;background:var(--line);}
+.fs-root .fs-step-circle {position:absolute;left:0;top:0;width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--green);font-size:15px;}
+.fs-root .fs-steps p {margin:0;font-size:calc(17px * var(--scale));padding-top:2px;}
+.fs-root .fs-steps small {display:block;margin-top:4px;font-size:14px;color:var(--sub);}
+.fs-root .fs-call-controls {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:23px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap;}
+.fs-root .fs-phone-end {min-height:48px;padding:11px 15px;border:1px solid var(--line);border-radius:30px;background:var(--paper);color:var(--ink);display:flex;align-items:center;gap:8px;font-size:15px;}
+.fs-page details {margin-top:16px;color:var(--sub);font-size:14px;line-height:1.55;}
+.fs-page summary {min-height:44px;padding:8px 0;cursor:var(--cursor-interaction,pointer);}
+.fs-page details a {color:var(--green);overflow-wrap:anywhere;}
+.fs-root .fs-check {display:flex;gap:12px;align-items:start;margin:18px 0;font-size:calc(18px * var(--scale));line-height:1.45;}
+.fs-root .fs-check input {width:24px;height:24px;flex:none;accent-color:var(--green);}
+.fs-root .fs-input {display:block;width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:18px;margin:12px 0;min-height:52px;}
+.fs-root .fs-input-label {font-size:17px;display:block;margin-top:15px;}
+.fs-root .fs-audio-status {font-size:13px;color:var(--sub);margin:10px 0 0;}
+.fs-root .fs-input:disabled,.fs-page button:disabled {opacity:.55;cursor:default;}
+.fs-root .fs-source-note {font-size:13px;color:var(--sub);}
+.fs-root .fs-back-row {margin-bottom:17px;}
+@media(max-width:400px){.fs-root .fs-body {padding:23px 17px;}.fs-page h2{font-size:calc(27px * var(--scale));}.fs-root .fs-header{padding:16px 17px;}.fs-root .fs-choice{font-size:calc(17px * var(--scale));padding:17px 9px;}.fs-root .fs-next{padding:20px;}.fs-root .fs-button{padding:14px 12px;} }
+@media(prefers-reduced-motion:reduce){.fs-root *{scroll-behavior:auto;}}
+.fs-root .fs-app { max-width:1024px; border-radius:30px; }
+.fs-root .fs-header { padding:23px 34px; }
+.fs-root .fs-body { padding:40px 34px; min-height:760px; }
+.fs-root .fs-content { max-width:640px; margin:0 auto; }
+.fs-root .fs-content.fs-home { max-width:860px; text-align:center; padding:14px 0 24px; }
+.fs-root .fs-home h2 { font-size:calc(48px * var(--scale)); letter-spacing:-1.5px; line-height:1.1; }
+.fs-root .fs-home h2 span { color:var(--green); }
+.fs-root .fs-home>.fs-small { margin:20px 0 0; }
+.fs-root .fs-home>.fs-intro { max-width:520px; margin:22px auto 28px; font-size:calc(19px * var(--scale)); }
+.fs-root .fs-welcome-icon { margin:0 auto 26px; width:78px; height:78px; border-radius:25px; }
+.fs-root .fs-welcome-icon svg { width:40px !important; height:40px !important; }
+.fs-root .fs-benefits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin:35px auto 37px; max-width:760px; }
+.fs-root .fs-benefits li { display:flex; flex-direction:column; gap:14px; align-items:center; text-align:center; }
+.fs-root .fs-benefit-icon { width:58px; height:58px; border-radius:19px; }
+.fs-root .fs-benefit-icon svg { width:29px !important; height:29px !important; }
+.fs-root .fs-start-actions { max-width:660px; margin:0 auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.fs-root .fs-start-actions .fs-button { min-height:76px; border-radius:19px; }
+.fs-root .fs-button svg { width:26px !important; height:26px !important; }
+.fs-root .fs-listen svg { width:23px !important; height:23px !important; }
+.fs-root .fs-avatar { width:66px; height:66px; }
+.fs-root .fs-avatar svg { width:31px !important; height:31px !important; }
+.fs-root .fs-choice { min-height:146px; gap:15px; }
+.fs-root .fs-choice svg { width:49px !important; height:49px !important; stroke-width:1.65; }
+.fs-root .fs-summary svg { width:27px !important; height:27px !important; }
+.fs-root .fs-next { background:var(--paper); color:var(--ink); border:1px solid var(--line); padding:28px; }
+.fs-root .fs-next .fs-kicker { color:var(--green); opacity:1; }
+.fs-root .fs-next .fs-light { background:var(--green); color:var(--on-green); border-color:var(--green); }
+.fs-root .fs-help { background:var(--warm); }
+.fs-root .fs-contact .fs-row>svg,.fs-root .fs-benefit-box .fs-row>svg { width:28px !important; height:28px !important; color:var(--green); }
+.fs-root .fs-text-button svg,.fs-root .fs-phone-end svg { width:23px !important; height:23px !important; flex:none; }
+.fs-root .fs-call-top { margin-bottom:30px; }
+.fs-root .fs-call-top p:not(.fs-small) { font-size:18px; }
+.fs-root .fs-source-note { overflow-wrap:anywhere; }
+@media(max-width:640px){.fs-root .fs-body{padding:30px 23px;}.fs-root .fs-header{padding:19px 23px;}.fs-root .fs-home h2{font-size:calc(36px * var(--scale));}.fs-root .fs-benefits{gap:20px;margin:29px 0;}.fs-root .fs-benefits li{font-size:calc(15px * var(--scale));}.fs-root .fs-start-actions{grid-template-columns:1fr;}.fs-root .fs-start-actions .fs-button{min-height:65px;}}
+@media(max-width:420px){.fs-root .fs-body{padding:27px 17px;}.fs-root .fs-header{padding:17px;}.fs-root .fs-home h2{font-size:calc(32px * var(--scale));letter-spacing:-.8px;}.fs-root .fs-home>.fs-intro{font-size:calc(17px * var(--scale));}.fs-root .fs-benefits{grid-template-columns:1fr;gap:17px;max-width:300px;margin:27px auto;}.fs-root .fs-benefits li{flex-direction:row;text-align:left;font-size:calc(17px * var(--scale));}.fs-root .fs-benefit-icon{width:47px;height:47px;border-radius:15px;}.fs-root .fs-benefit-icon svg{width:25px !important;height:25px !important;}.fs-root .fs-choice{min-height:134px;}.fs-root .fs-choice svg{width:43px !important;height:43px !important;}.fs-root .fs-next{padding:22px;} }
+
+/* Cargar después del CSS del prototipo.
+   Comprobado estáticamente: el borde activo supera 3:1 contra bg/paper/soft/warm.
+   No modifica --line ni los bordes decorativos.
+   Pendiente: navegador a 320/640/1024 px, zoom 200% y voz/lector de pantalla. */
+.fs-root {
+  --control-line: light-dark(#728299, #8195b4);
+  --focus-ring: light-dark(#204c9d, #b7cfff);
+}
+
+.fs-root .fs-choice,
+.fs-root .fs-secondary,
+.fs-root .fs-listen,
+.fs-root .fs-phone-end,
+.fs-root .fs-input {
+  border-color: var(--control-line);
+}
+
+/* Conserva la selección azul y evita que el borde neutro la reemplace. */
+.fs-root .fs-choice[aria-pressed="true"] {
+  border-color: var(--green);
+}
+
+.fs-page button:focus-visible,
+.fs-page input:focus-visible,
+.fs-page a:focus-visible,
+.fs-page summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+/* Toda la etiqueta es táctil; se conserva el checkbox nativo. */
+.fs-root .fs-check {
+  min-height: 48px;
+  padding: 10px 0;
+  align-items: flex-start;
+}
+.fs-root .fs-check input {
+  margin: 1px 0 0;
+}
+.fs-root .fs-check span {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Los textos pueden crecer o ocupar más líneas sin salirse de los controles. */
+.fs-root .fs-button,
+.fs-root .fs-listen,
+.fs-root .fs-phone-end,
+.fs-root .fs-text-button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.fs-root .fs-choice,
+.fs-root .fs-choice span,
+.fs-root .fs-content,
+.fs-root .fs-call-top > div {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.fs-root .fs-header,
+.fs-root .fs-call-top {
+  flex-wrap: wrap;
+}
+.fs-root .fs-header .fs-listen {
+  flex-shrink: 0;
+}
+
+/* Mantiene espacio a 320 px sin reducir texto, pictogramas ni blancos táctiles. */
+@media (max-width: 360px) {
+  .fs-root .fs-header {
+    gap: 12px;
+  }
+  .fs-root .fs-call-top {
+    gap: 12px;
+  }
+  .fs-root .fs-choices {
+    gap: 10px;
+  }
+  .fs-root .fs-button,
+  .fs-root .fs-listen,
+  .fs-root .fs-phone-end {
+    padding-inline: 12px;
+  }
+}
+
+/* Slot persistente sugerido para el aviso breve tras cambiar de pantalla. */
+.fs-root .fs-announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fs-root .fs-home { text-align:left; }
+.fs-root .fs-human-layout { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:34px; align-items:center; }
+.fs-root .fs-human-copy { min-width:0; }
+.fs-root .fs-human-copy .fs-welcome-icon { margin:0 0 23px; width:63px; height:63px; border-radius:20px; }
+.fs-root .fs-human-copy h2 { font-size:calc(42px * var(--scale)); letter-spacing:-1.2px; }
+.fs-root .fs-human-copy .fs-intro { font-size:calc(18px * var(--scale)); margin:22px 0 26px; }
+.fs-root .fs-human-copy .fs-start-actions { grid-template-columns:1fr; }
+.fs-root .fs-human-copy .fs-start-actions .fs-button { min-height:64px; }
+.fs-root .fs-portrait { margin:0; min-width:0; }
+.fs-root .fs-portrait img { width:100%; height:auto; display:block; border-radius:28px; aspect-ratio:3/2; object-fit:cover; }
+.fs-root .fs-portrait figcaption { margin:11px 0 0; color:var(--sub); font-size:14px; line-height:1.45; }
+.fs-root .fs-home>.fs-small { text-align:center; }
+.fs-root .fs-options-label { margin-bottom:14px; }
+.fs-root .fs-summary li { flex-wrap:wrap; }
+.fs-root .fs-summary li>span { min-width:140px; }
+@media(max-width:720px){.fs-root .fs-human-layout{grid-template-columns:1fr;gap:27px;}.fs-root .fs-human-copy h2{font-size:calc(37px * var(--scale));}.fs-root .fs-portrait{max-width:520px;margin:0 auto;width:100%;}.fs-root .fs-human-copy .fs-welcome-icon{margin-left:auto;margin-right:auto;}.fs-root .fs-human-copy{text-align:center;} }
+@media(max-width:420px){.fs-root .fs-human-copy h2{font-size:calc(32px * var(--scale));}.fs-root .fs-portrait img{border-radius:20px;}.fs-root .fs-summary li>span{min-width:130px;} }
+
+
+/* Los colores del prototipo consumen los tokens del sistema de diseño. */
+.fs-root { --bg:var(--forma-bg); --paper:var(--forma-surface); --ink:var(--forma-text); --sub:var(--forma-text-secondary); --line:var(--forma-border); --green:var(--forma-primary); --on-green:var(--forma-on-primary); --soft:var(--forma-primary-soft); --warm:var(--forma-support); --control-line:var(--forma-control-border); --focus-ring:var(--forma-focus); font-family:var(--forma-font); }
+
+
+/* ---- Integración en la aplicación (no viene del prototipo) ---- */
+.fs-root { padding: 12px; }
+.fs-root .fs-brand { color: var(--ink); text-decoration: none; }
+.fs-root .fs-pie { max-width: 1024px; margin: 18px auto 8px; padding: 0 8px; display: grid; gap: 8px; text-align: center; }
+.fs-root .fs-pie nav { justify-content: center; gap: 4px 18px; }
+.fs-root .fs-pie a { color: var(--green); min-height: 48px; display: inline-flex; align-items: center; font-size: 16px; }
+.fs-root .fs-pie .fs-small { font-size: 13px; color: var(--sub); margin: 0; }
+.fs-root .fs-estado { display: inline-flex; align-items: center; gap: 6px; }
+.fs-root .fs-estado svg { width: 16px !important; height: 16px !important; }
+.fs-root .fs-step-actions { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; }
+.fs-root .fs-states { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.fs-root .fs-states li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; color: var(--sub); }
+.fs-root .fs-states li[data-activo="true"] { color: var(--ink); font-weight: 500; }
+.fs-root .fs-states svg { width: 20px !important; height: 20px !important; flex: none; margin-top: 2px; }
+.fs-root .fs-info-label { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--sub); margin: 18px 0 4px; }
+.fs-root .fs-docs { margin: 6px 0 0; padding-left: 20px; }
+.fs-root .fs-docs li { font-size: 17px; line-height: 1.5; margin: 4px 0; }

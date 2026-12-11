@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es-SV">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Forma · Sistema de diseño</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body class="forma" style="margin:0">
+  <a class="forma-skip-link" href="#contenido">Ir al contenido</a>
+  <main id="contenido" class="forma-shell">
+    <header class="forma-stack">
+      <div class="forma-row" style="justify-content:space-between">
+        <p class="forma-eyebrow">FORMA · SISTEMA DE DISEÑO · 0.1</p>
+        <label class="forma-field forma-small">Apariencia
+          <select id="theme" class="forma-input" style="min-width:10rem">
+            <option value="system">Según mi equipo</option>
+            <option value="light">Clara</option>
+            <option value="dark">Oscura</option>
+          </select>
+        </label>
+      </div>
+      <h1>Una base clara.<br>Un paso a la vez.</h1>
+      <p class="forma-reading forma-muted">Biblioteca para crear la experiencia de Forma: palabras sencillas, espacio para entender y ayuda fácil de encontrar.</p>
+      <nav class="forma-row forma-small" aria-label="Secciones del catálogo">
+        <a href="#bases">Bases</a><a href="#acciones">Acciones</a><a href="#preguntas">Preguntas</a><a href="#ruta">Mi ruta</a><a href="#estados">Estados</a><a href="#uso">Uso</a>
+      </nav>
+    </header>
+
+    <section id="bases" class="forma-section forma-stack" aria-labelledby="bases-title">
+      <p class="forma-eyebrow">01 · BASES</p>
+      <h2 id="bases-title">Neutros tranquilos. Azul con intención.</h2>
+      <p class="forma-reading forma-muted">El azul señala dónde avanzar, escuchar o pedir ayuda. Los límites de los controles son más visibles que los bordes decorativos.</p>
+      <div class="forma-swatch-grid">
+        <div class="forma-swatch forma-swatch--primary"><span>Acción principal</span><code class="forma-code">--forma-primary</code></div>
+        <div class="forma-swatch forma-swatch--surface"><span>Superficie</span><code class="forma-code">--forma-surface</code></div>
+        <div class="forma-swatch forma-swatch--soft"><span>Ayuda y selección</span><code class="forma-code">--forma-primary-soft</code></div>
+        <div class="forma-swatch"><span>Texto claro</span><code class="forma-code">--forma-text</code></div>
+      </div>
+      <div class="forma-demo-grid">
+        <div class="forma-stack">
+          <h3>Texto para entender</h3>
+          <p>Le ayudamos a saber qué papeles necesita.</p>
+          <p class="forma-muted">Una idea por frase. Una pregunta por pantalla.</p>
+          <p class="forma-small">Texto secundario de 14 px como mínimo; el contenido principal parte de 18 px.</p>
+        </div>
+        <div class="forma-stack">
+          <h3>Espacio para decidir</h3>
+          <p>Espaciado: 4, 8, 12, 16, 24, 32, 48, 64 y 96 px.</p>
+          <p>Botones: al menos 48 px de alto. Opciones grandes: texto, símbolo y control nativo.</p>
+          <p class="forma-small forma-muted">Los símbolos de este catálogo son de muestra; deben validarse con las personas que usarán Forma.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="acciones" class="forma-section forma-stack" aria-labelledby="acciones-title">
+      <p class="forma-eyebrow">02 · ACCIONES</p>
+      <h2 id="acciones-title">Un botón principal por decisión.</h2>
+      <div class="forma-row">
+        <button class="forma-button forma-button--large" data-demo-message="Aquí empezaría la conversación de Forma."><span class="forma-icon" aria-hidden="true">☎</span> Hablar con Forma</button>
+        <button class="forma-button forma-button--secondary" data-demo-message="Puede seguir leyendo y tocar una respuesta.">Prefiero leer y tocar</button>
+        <button class="forma-button forma-button--audio" data-audio="Le ayudamos a saber qué papeles necesita para su negocio. Vamos con usted, paso a paso."><span class="forma-icon" aria-hidden="true">🔊</span> Escuchar</button>
+        <button class="forma-button" disabled>Continuar</button>
+      </div>
+      <p id="demo-status" class="forma-small forma-muted" role="status">Estos controles muestran el comportamiento de la biblioteca. No realizan llamadas ni trámites.</p>
+    </section>
+
+    <section id="preguntas" class="forma-section forma-stack" aria-labelledby="preguntas-title">
+      <p class="forma-eyebrow">03 · PREGUNTAS</p>
+      <h2 id="preguntas-title">Elegir, escuchar y corregir.</h2>
+      <div class="forma-demo-grid">
+        <form id="question-demo" class="forma-card forma-stack">
+          <fieldset class="forma-question">
+            <legend>¿Ya vende o hace trabajos?</legend>
+            <p id="question-hint" class="forma-question-hint">Elija una respuesta. Puede cambiarla.</p>
+            <div class="forma-choices">
+              <label class="forma-choice"><input name="business-stage" type="radio" value="si" aria-describedby="question-hint"><span class="forma-icon" aria-hidden="true">🏪</span><span>Sí, ya empecé</span></label>
+              <label class="forma-choice"><input name="business-stage" type="radio" value="no" aria-describedby="question-hint"><span class="forma-icon" aria-hidden="true">📝</span><span>Todavía no</span></label>
+            </div>
+          </fieldset>
+          <button type="button" class="forma-button forma-button--audio" data-audio="¿Ya vende o hace trabajos? Opción uno: sí, ya empecé. Opción dos: todavía no."><span class="forma-icon" aria-hidden="true">🔊</span> Escuchar pregunta</button>
+          <button id="question-next" class="forma-button" type="submit" disabled>Continuar</button>
+          <p id="question-result" class="forma-small forma-muted" role="status">Falta elegir una respuesta.</p>
+        </form>
+        <div class="forma-card forma-stack">
+          <h3>Si falta un dato</h3>
+          <label class="forma-field" for="district">¿Dónde está su negocio?
+            <input id="district" class="forma-input" autocomplete="address-level3" placeholder="Escriba el lugar" aria-describedby="district-help">
+          </label>
+          <p id="district-help" class="forma-small forma-muted">Si no sabe, puede pedir ayuda. No hace falta escribir una dirección exacta en este ejemplo.</p>
+          <label class="forma-check"><input type="checkbox" id="district-unknown"><span>Todavía no lo sé.</span></label>
+          <details class="forma-detail"><summary>¿Por qué se lo preguntamos?</summary><p>El lugar ayuda a saber qué oficina puede atenderle. Primero hay que confirmar cuál le toca.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="ruta" class="forma-section forma-stack" aria-labelledby="ruta-title">
+      <p class="forma-eyebrow">04 · MI RUTA</p>
+      <h2 id="ruta-title">Qué sigue y con quién avanzar.</h2>
+      <ol class="forma-progress" aria-label="Pasos de esta conversación">
+        <li><span class="forma-progress-mark" aria-hidden="true">✓</span><span>Conocer su negocio <span class="forma-sr-only">completado</span></span></li>
+        <li aria-current="step"><span class="forma-progress-mark" aria-hidden="true">2</span><span>Preparar un paso</span></li>
+        <li><span class="forma-progress-mark" aria-hidden="true">3</span><span>Revisar los papeles</span></li>
+      </ol>
+      <div class="forma-demo-grid">
+        <section class="forma-card forma-next forma-stack" aria-labelledby="next-title">
+          <p class="forma-eyebrow">SU SIGUIENTE PASO · EJEMPLO</p>
+          <h3 id="next-title">Averigüe qué papeles necesita.</h3>
+          <p>Usted nos dijo que todavía no ha sacado papeles para su negocio.</p>
+          <span class="forma-tag">Falta revisar su caso</span>
+          <p class="forma-muted">Así puede preparar sus preguntas antes de ir a una oficina.</p>
+          <button class="forma-button" data-demo-message="Primero anotaría qué vende y dónde trabaja. Después podría pedir orientación.">Ver qué hacer</button>
+          <details class="forma-detail"><summary>¿Qué opciones tiene?</summary><div class="forma-stack"><button class="forma-button forma-button--secondary" data-demo-message="Eligió preparar sus preguntas por su cuenta.">Preparar mis preguntas</button><button class="forma-button forma-button--secondary" data-demo-message="Eligió pedir orientación a una persona.">Pedir ayuda de una persona</button></div></details>
+        </section>
+        <section class="forma-card forma-card--support forma-stack" aria-labelledby="human-title">
+          <p class="forma-eyebrow">AYUDA HUMANA</p>
+          <h3 id="human-title">No tiene que saberlo todo.</h3>
+          <p>Puede pedir que una persona le explique lo que necesita.</p>
+          <a class="forma-button" href="https://www.conamype.gob.sv/ventanilla-integrada-de-tramites-empresariales/informacion-general/" target="_blank" rel="noopener">Ver atención de CONAMYPE ↗</a>
+          <p class="forma-small forma-muted">Confirme la oficina, el horario y si necesita cita en el canal oficial. Este catálogo no representa una alianza institucional.</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="estados" class="forma-section forma-stack" aria-labelledby="estados-title">
+      <p class="forma-eyebrow">05 · ESTADOS</p>
+      <h2 id="estados-title">Aprender no equivale a terminar un trámite.</h2>
+      <div class="forma-row"><span class="forma-tag">Falta revisar su caso</span><span class="forma-tag">Estoy preparando mis papeles</span><span class="forma-tag forma-tag--success">Ya entendí este paso</span><span class="forma-tag forma-tag--warning">Una oficina me pidió un cambio</span><span class="forma-tag forma-tag--error">No se pudo guardar</span></div>
+      <p class="forma-reading forma-muted">Una confirmación oficial necesita evidencia y fuente. Nunca cambia por escuchar una explicación o marcar una casilla.</p>
+      <label class="forma-check"><input type="checkbox"><span>Busqué los papeles que ya tengo.</span></label>
+      <div class="forma-alert" role="note">Ejemplo de error: No se pudo guardar. Puede intentar otra vez.</div>
+    </section>
+
+    <section id="uso" class="forma-section forma-stack forma-reading" aria-labelledby="uso-title">
+      <p class="forma-eyebrow">06 · USO EN EL PROYECTO</p>
+      <h2 id="uso-title">Una biblioteca portable.</h2>
+      <p>Los tokens y las clases funcionan sin framework y sin dependencias de red. El catálogo usa controles HTML nativos; la voz solo se intenta con una voz local en español.</p>
+      <p class="forma-code">tokens.css → components.css → sus pantallas</p>
+      <p class="forma-small forma-muted">Procedencia y revisión con 21st: vea <a href="README.md">README</a> y <a href="sources/21st-provenance.json">registro de fuentes</a>. Las adaptaciones de Forma no se presentan como código generado por 21st.</p>
+    </section>
+  </main>
+  <script>
+  (() => {
+    const theme = document.getElementById('theme');
+    const status = document.getElementById('demo-status');
+    theme.addEventListener('change', () => { if (theme.value === 'system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = theme.value; });
+    document.querySelectorAll('[data-demo-message]').forEach(button => button.addEventListener('click', () => { status.textContent = button.dataset.demoMessage; }));
+    const form = document.getElementById('question-demo');
+    form.addEventListener('change', () => { document.getElementById('question-next').disabled = !form.querySelector('input:checked'); });
+    form.addEventListener('submit', event => { event.preventDefault(); const answer = new FormData(form).get('business-stage'); document.getElementById('question-result').textContent = answer === 'si' ? 'Usted nos contó que ya empezó. Puede cambiar su respuesta.' : 'Usted nos contó que todavía no ha empezado. Puede cambiar su respuesta.'; });
+    document.getElementById('district-unknown').addEventListener('change', event => { document.getElementById('district').disabled = event.target.checked; });
+    let readId = 0;
+    async function localVoice() {
+      const synth = window.speechSynthesis;
+      const select = () => synth.getVoices().find(voice => voice.localService && /^es(?:-|_)/i.test(voice.lang));
+      if (select()) return select();
+      return new Promise(resolve => { const done = () => { clearTimeout(timer); synth.removeEventListener('voiceschanged', changed); resolve(select()); }; const changed = () => { if (select()) done(); }; const timer = setTimeout(done, 1400); synth.addEventListener('voiceschanged', changed); });
+    }
+    document.querySelectorAll('[data-audio]').forEach(button => button.addEventListener('click', async () => {
+      const request = ++readId;
+      if (!('speechSynthesis' in window)) { status.textContent = 'Aquí no pudimos poner la voz. Puede seguir tocando los dibujos.'; return; }
+      window.speechSynthesis.cancel();
+      const voice = await localVoice();
+      if (request !== readId) return;
+      if (!voice) { status.textContent = 'Aquí no pudimos poner la voz. Puede intentar otra vez o seguir tocando los dibujos.'; return; }
+      const speech = new SpeechSynthesisUtterance(button.dataset.audio); speech.voice = voice; speech.lang = voice.lang; speech.rate = 0.9;
+      speech.onstart = () => { status.textContent = 'Forma está hablando.'; };
+      speech.onend = () => { status.textContent = 'Puede volver a escuchar.'; };
+      window.speechSynthesis.speak(speech);
+    }));
+    window.addEventListener('pagehide', () => { ++readId; window.speechSynthesis?.cancel(); });
+  })();
+  </script>
+</body>
+</html>

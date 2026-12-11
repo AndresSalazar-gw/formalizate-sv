@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-10",
+  "staticChecks": [
+    "JSON válido",
+    "Formato de colores",
+    "Contrastes calculados",
+    "IDs únicos",
+    "Referencias de etiquetas existentes",
+    "Idioma es-SV",
+    "JavaScript: node --check",
+    "Llaves CSS equilibradas",
+    "Sin micrófono ni llamadas de red en el catálogo"
+  ],
+  "contrastChecks": [
+    {
+      "theme": "light",
+      "foreground": "text",
+      "background": "background",
+      "ratio": 13.48,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "textSecondary",
+      "background": "background",
+      "ratio": 5.99,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "primary",
+      "background": "surface",
+      "ratio": 6.55,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "onPrimary",
+      "background": "primary",
+      "ratio": 6.55,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "controlBorder",
+      "background": "background",
+      "ratio": 3.64,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "controlBorder",
+      "background": "surface",
+      "ratio": 3.91,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "controlBorder",
+      "background": "primarySoft",
+      "ratio": 3.42,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "controlBorder",
+      "background": "support",
+      "ratio": 3.48,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "success",
+      "background": "successSoft",
+      "ratio": 6.24,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "warning",
+      "background": "warningSoft",
+      "ratio": 6.28,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "error",
+      "background": "errorSoft",
+      "ratio": 6.31,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "text",
+      "background": "background",
+      "ratio": 15.78,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "textSecondary",
+      "background": "background",
+      "ratio": 10.31,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "primary",
+      "background": "surface",
+      "ratio": 7.87,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "onPrimary",
+      "background": "primary",
+      "ratio": 7.76,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "controlBorder",
+      "background": "background",
+      "ratio": 5.61,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "controlBorder",
+      "background": "surface",
+      "ratio": 4.81,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "controlBorder",
+      "background": "primarySoft",
+      "ratio": 3.48,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "controlBorder",
+      "background": "support",
+      "ratio": 3.96,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "success",
+      "background": "successSoft",
+      "ratio": 7.73,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "warning",
+      "background": "warningSoft",
+      "ratio": 7.79,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "error",
+      "background": "errorSoft",
+      "ratio": 8.35,
+      "minimum": 4.5
+    }
+  ],
+  "notExecuted": [
+    "Navegador real",
+    "Reflujo visual a 320 px",
+    "Zoom 200%",
+    "Lector de pantalla",
+    "Reconocimiento de pictogramas con personas de poca lectura",
+    "Disponibilidad real de voces locales"
+  ],
+  "twentyFirstReview": {
+    "errors": 0,
+    "warnings": 0,
+    "suggestions": 17,
+    "scope": "Revisión local determinista; véase sources/21st-provenance.json"
+  }
+}

@@ -1,12 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./forma-tokens.css";
+import Link from "next/link";
 import "./globals.css";
 import AuthInit from "@/components/AuthInit";
-import Nav from "@/components/Nav";
-
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+import { Encabezado } from "@/components/forma/Encabezado";
 
 export const metadata: Metadata = {
   title: "Forma — Formalice su negocio con un asesor IA",
@@ -18,17 +14,31 @@ export const viewport: Viewport = { themeColor: "#2458bd", interactiveWidget: "r
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-SV" data-theme="light" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="forma flex min-h-full flex-col bg-background font-sans text-foreground">
+    // Tema claro fijo: las páginas del asesor y del panel tienen superficies blancas.
+    <html lang="es-SV" data-theme="light" className="h-full">
+      <body className="forma min-h-full">
         <AuthInit />
-        <Nav />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:py-12">{children}</main>
-        <footer className="border-t border-border">
-          <div className="mx-auto max-w-5xl px-4 py-6 text-xs leading-relaxed text-muted-foreground">
-            Forma orienta; no sustituye asesoría legal ni contable. Verifique requisitos, costos y plazos en el
-            sitio oficial de cada institución.
+        <a className="forma-skip-link" href="#contenido">
+          Ir al contenido
+        </a>
+        <div className="fs-root">
+          <div className="fs-app" aria-label="Forma: ayuda para su negocio">
+            <Encabezado />
+            <main className="fs-body" id="contenido">
+              {children}
+            </main>
           </div>
-        </footer>
+          <footer className="fs-pie">
+            <nav className="fs-row" aria-label="Más opciones">
+              <Link href="/asesor">Preguntarle a Forma</Link>
+              <Link href="/gobierno">Panel para instituciones</Link>
+            </nav>
+            <p className="fs-small">
+              Forma orienta; no sustituye asesoría legal ni contable. Los requisitos, costos y plazos se confirman en
+              el sitio oficial de cada institución.
+            </p>
+          </footer>
+        </div>
       </body>
     </html>
   );

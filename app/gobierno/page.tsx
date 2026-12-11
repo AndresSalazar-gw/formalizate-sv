@@ -43,16 +43,16 @@ export default function Gobierno() {
 
   const tarjetas = [
     { label: "Trámites en seguimiento", valor: total },
-    { label: "Completados", valor: comp },
+    { label: "Declarados por las personas", valor: comp },
     { label: "Pendientes", valor: pend },
-    { label: "Avance global", valor: `${pct}%` },
+    { label: "Declarados del total", valor: `${pct}%` },
   ];
 
   return (
     <div className="space-y-10">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
         <div>
-          <p className="text-sm font-medium text-brand">Datos agregados y anónimos</p>
+          <p className="text-sm font-medium text-brand">Datos agregados y anónimos · “Declarado” lo marca la persona; no es una confirmación oficial</p>
           <h1 className="mt-1 text-3xl font-semibold tracking-tight">Panel de formalización — para alianza con gobierno</h1>
         </div>
         <p className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -92,11 +92,11 @@ export default function Gobierno() {
 
       <section>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold tracking-tight">Pendientes vs. completados por trámite</h2>
+          <h2 className="text-lg font-semibold tracking-tight">Pendientes vs. declarados por trámite</h2>
           <div className="flex gap-4 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <span className="size-2.5 rounded-sm bg-brand" />
-              Completados
+              Declarados
             </span>
             <span className="flex items-center gap-1.5">
               <span className="size-2.5 rounded-sm bg-[#c7d5ee]" />
@@ -123,12 +123,12 @@ export default function Gobierno() {
                       className="flex h-2.5 overflow-hidden rounded-sm bg-muted"
                       style={{ width: `${(t / max) * 100}%`, minWidth: "1.5rem" }}
                     >
-                      <div className="h-full bg-brand" style={{ width: `${t ? (s.completados / t) * 100 : 0}%` }} title={`${s.completados} completados`} />
+                      <div className="h-full bg-brand" style={{ width: `${t ? (s.completados / t) * 100 : 0}%` }} title={`${s.completados} declarados`} />
                       <div className="h-full flex-1 bg-[#c7d5ee]" title={`${s.pendientes} pendientes`} />
                     </div>
                   </div>
                   <span className="w-28 shrink-0 text-right text-xs tabular-nums text-muted-foreground">
-                    <span className="font-medium text-foreground">{s.completados}</span> de {t} completados
+                    <span className="font-medium text-foreground">{s.completados}</span> de {t} declarados
                   </span>
                 </div>
               </li>

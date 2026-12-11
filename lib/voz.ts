@@ -3,7 +3,7 @@ import { useSyncExternalStore } from "react";
 
 /* ---------- Soporte ---------- */
 
-interface ResultadoVoz {
+interface ResultadoReconocimiento {
   isFinal: boolean;
   0: { transcript: string };
 }
@@ -15,7 +15,7 @@ interface Reconocedor {
   start(): void;
   stop(): void;
   abort(): void;
-  onresult: ((e: { results: ArrayLike<ResultadoVoz> }) => void) | null;
+  onresult: ((e: { results: ArrayLike<ResultadoReconocimiento> }) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
 }
@@ -56,15 +56,15 @@ function cargarVoces(): Promise<SpeechSynthesisVoice[]> {
   });
 }
 
+/** Solo voces locales en español (sistema de diseño de Forma: no se envía texto a servicios de voz). */
 function elegirVoz(voces: SpeechSynthesisVoice[]) {
-  const norm = (l: string) => l.replace("_", "-").toLowerCase();
-  const buenas = /google|natural|paulina|m[oó]nica|sabina|dalia|juan|premium|enhanced/i;
-  for (const lang of ["es-us", "es-mx", "es-419", "es-sv"]) {
-    const deLang = voces.filter((v) => norm(v.lang) === lang);
-    const v = deLang.find((x) => buenas.test(x.name)) ?? deLang[0];
-    if (v) return v;
-  }
-  return voces.find((v) => norm(v.lang).startsWith("es")) ?? null;
+  const locales = voces.filter((v) => v.localService);
+  return (
+    locales.find((v) => /^es[-_](SV|MX|US|419)/i.test(v.lang)) ??
+    locales.find((v) => /^es[-_]ES/i.test(v.lang)) ??
+    locales.find((v) => /^es/i.test(v.lang)) ??
+    null
+  );
 }
 
 /** Prepara el texto para leerlo: quita markdown y explica siglas difíciles de pronunciar. */
@@ -103,27 +103,64 @@ export function desbloquearVoz() {
   speechSynthesis.speak(u);
 }
 
-/** Lee el texto en voz alta, frase por frase. Se resuelve al terminar o si se cancela. */
-export async function hablar(texto: string, rate = 0.85) {
-  if (!puedeHablar()) return;
+export type ResultadoVoz = "ok" | "sin-voz" | "error" | "cancelado";
+
+/**
+ * Lee el texto en voz alta, frase por frase.
+ * Se resuelve al terminar, si se cancela o si no hay voz local en español.
+ */
+export async function hablar(texto: string, opciones: { rate?: number; alEmpezar?: () => void } = {}): Promise<ResultadoVoz> {
+  if (!puedeHablar()) return "sin-voz";
   callarse();
   const mio = turno;
   const voz = elegirVoz(await cargarVoces());
+  if (mio !== turno) return "cancelado";
+  if (!voz) return "sin-voz";
+  let empezo = false;
   for (const frase of partir(limpiarParaVoz(texto))) {
-    if (mio !== turno) return;
-    await new Promise<void>((res) => {
+    if (mio !== turno) return "cancelado";
+    const r = await new Promise<"ok" | "error">((res) => {
       const u = new SpeechSynthesisUtterance(frase);
-      u.lang = voz?.lang ?? "es-US";
-      if (voz) u.voice = voz;
-      u.rate = rate;
-      // Respaldo por si el navegador no dispara onend.
-      const t = setTimeout(res, 3000 + frase.length * 160);
-      u.onend = u.onerror = () => {
+      u.voice = voz;
+      u.lang = voz.lang;
+      u.rate = opciones.rate ?? 0.9;
+      const t = setTimeout(() => res("ok"), 3000 + frase.length * 160);
+      u.onstart = () => {
+        if (!empezo) {
+          empezo = true;
+          opciones.alEmpezar?.();
+        }
+      };
+      u.onend = () => {
         clearTimeout(t);
-        res();
+        res("ok");
+      };
+      u.onerror = (e) => {
+        clearTimeout(t);
+        res(e.error === "interrupted" || e.error === "canceled" ? "ok" : "error");
       };
       speechSynthesis.speak(u);
     });
+    if (r === "error") return mio === turno ? "error" : "cancelado";
+  }
+  return mio === turno ? "ok" : "cancelado";
+}
+
+/** Textos de estado del audio, en lenguaje sencillo (del prototipo). */
+export function mensajeVoz(r: ResultadoVoz | "preparando" | "hablando") {
+  switch (r) {
+    case "preparando":
+      return "Estamos preparando la voz.";
+    case "hablando":
+      return "Forma está hablando.";
+    case "ok":
+      return "Puede volver a escuchar.";
+    case "sin-voz":
+      return "No pudimos activar la voz en este equipo. Toque Escuchar para probar otra vez.";
+    case "error":
+      return "No se pudo reproducir. Toque Escuchar para probar otra vez.";
+    case "cancelado":
+      return "";
   }
 }
 

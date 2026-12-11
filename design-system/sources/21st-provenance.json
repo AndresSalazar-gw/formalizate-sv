@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-10",
+  "provider": "21st",
+  "access": {
+    "mcpEndpoint": "https://21st.dev/api/mcp",
+    "mcpStatus": "Configurado por el coordinador; las herramientas aún no aparecen en el catálogo de esta conversación.",
+    "cli": "@21st-dev/cli",
+    "cliAuthentication": "Inicio de sesión completado y acceso a búsqueda y recuperación comprobado.",
+    "hostedGenerationUsed": false,
+    "purchaseOrPlanChange": false
+  },
+  "queries": [
+    {"command": "21st search 'onboarding stepper accessible' --limit 3 --json", "resultIds": [47854, 19143, 29526]},
+    {"command": "21st search 'minimal blue' --type theme --limit 2 --json", "resultIds": []}
+  ],
+  "references": [
+    {"id": 47854, "name": "Onboarding Stepper", "url": "https://21st.dev/@emiralbayrak038/components/onboarding-stepper", "usedAs": "Referencia de catálogo; no se copió su código."},
+    {"id": 19143, "name": "Onboarding Stepper Progress", "author": "shadcnspace", "url": "https://21st.dev/@shadcnspace/components/progress-02", "retrievedWith": "21st get 19143 --json", "codeRead": true, "codeCopied": false, "usedAs": "Referencia comprobada para contador de pasos, progreso de conversación y navegación con límites. Se implementó una versión HTML nativa y semántica, sin imponer React ni mostrar un porcentaje de formalización."},
+    {"id": 29526, "name": "Step Onboarding Wizard", "url": "https://21st.dev/@ziegfiroyt/components/onboarding9", "usedAs": "Referencia de catálogo; no se copió su código."}
+  ],
+  "localReview": {
+    "command": "21st review '/Users/jonathancampos/Desktop/BUILD STUFF/forma/design-system' --json",
+    "exitCode": 0,
+    "filesReviewed": 3,
+    "errors": 0,
+    "warnings": 0,
+    "suggestions": 17,
+    "suggestionRule": "design-hardcoded-color",
+    "interpretation": "Las 17 sugerencias señalan los valores hexadecimales en tokens.css: son precisamente la definición central de tokens. Los componentes consumen variables semánticas. No se eliminaron las definiciones para silenciar la revisión.",
+    "scope": "Reglas locales deterministas; no equivale a auditoría visual, prueba de navegador ni estudio con usuarios."
+  },
+  "implementation": "Biblioteca original de Forma informada por el brief y la consulta real de 21st. No es una generación de 21st AI ni una copia de una biblioteca de terceros.",
+  "documentation": "https://docs.21st.dev/mcp"
+}
