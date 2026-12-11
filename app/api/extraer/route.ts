@@ -5,11 +5,11 @@
 type Campo = "giro" | "tipo" | "municipio" | "empleados" | "regulado";
 
 const INSTRUCCIONES: Record<Campo, string> = {
-  giro: `Pregunta: "¿Qué vendés o a qué te dedicás?". Devolvé {"giro": descripción corta en minúsculas, por ejemplo "venta de pupusas" o "taller de motos", "nombre": el nombre propio del negocio solo si lo dijo, si no null}. Si la respuesta no describe una actividad, devolvé {"giro": null}.`,
-  tipo: `Pregunta: "¿Trabajás solo o tenés socios?". Devolvé {"tipo": "natural"} si es dueño único (aunque tenga empleados o le ayude la familia sin ser socios), {"tipo": "sociedad"} si tiene socios o quiere formar una empresa con otras personas, o {"tipo": null} si no está claro.`,
-  municipio: `Pregunta: "¿En qué municipio tenés tu negocio?" (El Salvador). Devolvé {"municipio": el nombre del lugar con mayúsculas y tildes correctas, por ejemplo "Soyapango", "Santa Tecla", "San Miguel"} o {"municipio": null} si no menciona un lugar.`,
-  empleados: `Pregunta: "¿Alguien trabaja con vos y le pagás?". Devolvé {"tiene_empleados": true} si alguien trabaja y recibe pago, {"tiene_empleados": false} si trabaja solo o nadie recibe pago, o {"tiene_empleados": null} si no está claro.`,
-  regulado: `Pregunta: "¿Vendés comida o algo de salud?". Devolvé {"rubro_regulado": true} si vende o prepara comida, bebidas, medicinas, productos naturales, cosméticos o da servicios de salud; {"rubro_regulado": false} si no; o null si no está claro.`,
+  giro: `Pregunta: "¿Qué vende o a qué le dedica?". Devolvé {"giro": descripción corta en minúsculas, por ejemplo "venta de pupusas" o "taller de motos", "nombre": el nombre propio del negocio solo si lo dijo, si no null}. Si la respuesta no describe una actividad, devolvé {"giro": null}.`,
+  tipo: `Pregunta: "¿Trabaja solo o tiene socios?". Devolvé {"tipo": "natural"} si es dueño único (aunque tenga empleados o le ayude la familia sin ser socios), {"tipo": "sociedad"} si tiene socios o quiere formar una empresa con otras personas, o {"tipo": null} si no está claro.`,
+  municipio: `Pregunta: "¿En qué municipio tiene su negocio?" (El Salvador). Devolvé {"municipio": el nombre del lugar con mayúsculas y tildes correctas, por ejemplo "Soyapango", "Santa Tecla", "San Miguel"} o {"municipio": null} si no menciona un lugar.`,
+  empleados: `Pregunta: "¿Alguien trabaja con usted y le paga?". Devolvé {"tiene_empleados": true} si alguien trabaja y recibe pago, {"tiene_empleados": false} si trabaja solo o nadie recibe pago, o {"tiene_empleados": null} si no está claro.`,
+  regulado: `Pregunta: "¿Vende comida o algo de salud?". Devolvé {"rubro_regulado": true} si vende o prepara comida, bebidas, medicinas, productos naturales, cosméticos o da servicios de salud; {"rubro_regulado": false} si no; o null si no está claro.`,
 };
 
 const sinTildes = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
@@ -84,7 +84,7 @@ export async function POST(req: Request) {
             {
               role: "system",
               content:
-                "Extraés datos de respuestas habladas de emprendedores salvadoreños. La transcripción puede tener errores de reconocimiento de voz: interpretá la intención. Respondé solo con JSON. " +
+                "Extraés datos de respuestas habladas de emprendedores salvadoreños. La transcripción puede tener errores de reconocimiento de voz: interpretá la intención. Responda solo con JSON. " +
                 INSTRUCCIONES[campo],
             },
             { role: "user", content: respuesta },

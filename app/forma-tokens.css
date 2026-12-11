@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light dark;
+  --forma-bg: light-dark(#f5f7fa, #141c29);
+  --forma-surface: light-dark(#ffffff, #1e2939);
+  --forma-text: light-dark(#182a43, #f2f6fd);
+  --forma-text-secondary: light-dark(#4e6078, #bdcadd);
+  --forma-border: light-dark(#d6dfeb, #45556c);
+  --forma-control-border: light-dark(#728299, #8195b4);
+  --forma-primary: light-dark(#2458bd, #9abfff);
+  --forma-on-primary: light-dark(#ffffff, #13294d);
+  --forma-primary-soft: light-dark(#eaf0fc, #293f61);
+  --forma-support: light-dark(#eef2f7, #26374f);
+  --forma-focus: light-dark(#204c9d, #b7cfff);
+  --forma-success: light-dark(#1d6444, #b4e4c7);
+  --forma-success-soft: light-dark(#e8f3ec, #234334);
+  --forma-warning: light-dark(#735315, #f1d697);
+  --forma-warning-soft: light-dark(#faf1dd, #483a20);
+  --forma-error: light-dark(#a32832, #ffc0c8);
+  --forma-error-soft: light-dark(#fbecef, #4b2730);
+  --forma-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --forma-text-sm: 0.875rem;
+  --forma-text-body: 1.125rem;
+  --forma-text-lead: 1.25rem;
+  --forma-text-heading: 2rem;
+  --forma-text-display: 3rem;
+  --forma-weight-regular: 400;
+  --forma-weight-medium: 500;
+  --forma-leading: 1.55;
+  --forma-leading-heading: 1.2;
+  --forma-space-1: 0.25rem;
+  --forma-space-2: 0.5rem;
+  --forma-space-3: 0.75rem;
+  --forma-space-4: 1rem;
+  --forma-space-6: 1.5rem;
+  --forma-space-8: 2rem;
+  --forma-space-12: 3rem;
+  --forma-space-16: 4rem;
+  --forma-space-24: 6rem;
+  --forma-radius-control: 0.875rem;
+  --forma-radius-card: 1.25rem;
+  --forma-radius-shell: 2rem;
+  --forma-radius-pill: 999px;
+  --forma-target: 3rem;
+  --forma-target-large: 4rem;
+  --forma-icon: 1.5rem;
+  --forma-option-icon: 3rem;
+  --forma-reading-width: 40rem;
+  --forma-page-width: 68rem;
+  --forma-motion: 120ms;
+}
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-reduced-motion: reduce) { :root { --forma-motion: 0ms; } }

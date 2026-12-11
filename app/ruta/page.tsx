@@ -59,15 +59,15 @@ export default function Ruta() {
   if (cargando)
     return (
       <p className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Loader2 className="size-4 animate-spin" /> Cargando tu ruta…
+        <Loader2 className="size-4 animate-spin" /> Cargando su ruta…
       </p>
     );
 
   if (!negocio)
     return (
       <div className="mx-auto max-w-md py-16 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">Todavía no tenés una ruta</h1>
-        <p className="mt-2 text-muted-foreground">Respondé 5 preguntas y te la armamos en un par de minutos.</p>
+        <h1 className="text-2xl font-semibold tracking-tight">Todavía no tiene una ruta</h1>
+        <p className="mt-2 text-muted-foreground">Responda 5 preguntas y le la armamos en un par de minutos.</p>
         <Link href="/diagnostico" className={cn(buttonVariants(), "mt-6 h-11 px-5")}>
           Empezar diagnóstico
         </Link>
@@ -75,11 +75,11 @@ export default function Ruta() {
     );
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8 pb-24">
+    <div className="mx-auto max-w-3xl space-y-8">
       <header>
-        <p className="text-sm font-medium text-brand">Tu ruta de formalización</p>
+        <p className="text-sm font-medium text-brand">Su ruta de formalización</p>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">
-          Formalizá {negocio.nombre} en {pasos.length} pasos
+          Formalice {negocio.nombre} en {pasos.length} pasos
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {negocio.giro} · {negocio.tipo === "natural" ? "Persona natural" : "Sociedad"} · {negocio.municipio}
@@ -105,7 +105,7 @@ export default function Ruta() {
         ) : (
           <div className="flex items-center gap-3 rounded-md border border-brand/20 bg-brand-soft px-4 py-3 text-sm text-brand">
             <CircleCheck className="size-5" strokeWidth={1.5} />
-            Completaste todos los trámites de tu ruta.
+            Completó todos los trámites de su ruta.
           </div>
         )}
       </section>
@@ -131,16 +131,20 @@ export default function Ruta() {
                   const esSiguiente = siguiente?.id === p.id;
                   return (
                     <li key={key} className="px-5 py-4">
-                      <div className="flex items-start gap-3">
+                      <div className="flex items-start gap-4">
                         <button
                           onClick={() => toggle(p)}
                           aria-label={hecho ? `Marcar "${p.titulo}" como pendiente` : `Marcar "${p.titulo}" como hecho`}
-                          className={cn(
-                            "mt-0.5 grid size-5 shrink-0 place-items-center rounded border transition-colors",
-                            hecho ? "border-brand bg-brand text-white" : "border-input bg-white hover:border-brand"
-                          )}
+                          className="group -m-2.5 grid size-11 shrink-0 place-items-center rounded-md"
                         >
-                          {hecho && <Check className="size-3.5" strokeWidth={2.5} />}
+                          <span
+                            className={cn(
+                              "grid size-6 place-items-center rounded border transition-colors",
+                              hecho ? "border-brand bg-brand text-white" : "border-input bg-white group-hover:border-brand"
+                            )}
+                          >
+                            {hecho && <Check className="size-4" strokeWidth={2.5} />}
+                          </span>
                         </button>
                         <div className="min-w-0 flex-1">
                           <p className={cn("font-medium leading-snug", hecho && "text-muted-foreground line-through")}>
@@ -155,7 +159,7 @@ export default function Ruta() {
                           <button
                             onClick={() => setAbierto(abierto === key ? null : key)}
                             aria-expanded={abierto === key}
-                            className="mt-1 inline-flex items-center gap-1 text-xs text-brand hover:underline"
+                            className="-my-1.5 inline-flex h-11 items-center gap-1 text-sm text-brand hover:underline"
                           >
                             {p.documentos?.length ?? 0} documentos
                             <ChevronDown className={cn("size-3.5 transition-transform", abierto === key && "rotate-180")} />
@@ -181,8 +185,9 @@ export default function Ruta() {
         })}
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 border-t border-border bg-white px-4 py-3">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
+      {/* sticky (no fixed): nunca tapa el último paso ni el pie de página */}
+      <div className="sticky bottom-0 -mx-4 border-t border-border bg-white px-4 py-3">
+        <div className="flex items-center justify-between gap-3">
           <p className="hidden text-sm text-muted-foreground sm:block">¿Dudas sobre algún trámite?</p>
           <Link href="/asesor" className={cn(buttonVariants(), "h-11 w-full px-5 sm:w-auto")}>
             <MessageSquare className="size-4" strokeWidth={1.75} />

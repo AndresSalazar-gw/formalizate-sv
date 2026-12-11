@@ -53,7 +53,7 @@ const SI_NO = (campo: "tiene_empleados" | "rubro_regulado"): Opcion[] => [
 const PREGUNTAS: Pregunta[] = [
   {
     campo: "giro",
-    voz: "¿Qué vendés o a qué te dedicás?",
+    voz: "¿Qué vende o a qué le dedica?",
     icon: Store,
     opciones: [
       { label: "Comida", icon: UtensilsCrossed, datos: { giro: "venta de comida" } },
@@ -66,16 +66,16 @@ const PREGUNTAS: Pregunta[] = [
   },
   {
     campo: "tipo",
-    voz: "¿Trabajás solo o tenés socios?",
+    voz: "¿Trabaja solo o tiene socios?",
     icon: Users,
     opciones: [
       { label: "Solo yo", icon: User, datos: { tipo: "natural" } },
       { label: "Con socios", icon: Users, datos: { tipo: "sociedad" } },
     ],
   },
-  { campo: "municipio", voz: "¿En qué municipio tenés tu negocio?", icon: MapPin, opciones: [] },
-  { campo: "empleados", voz: "¿Alguien trabaja con vos y le pagás?", icon: Users, opciones: SI_NO("tiene_empleados") },
-  { campo: "regulado", voz: "¿Vendés comida o algo de salud?", icon: UtensilsCrossed, opciones: SI_NO("rubro_regulado") },
+  { campo: "municipio", voz: "¿En qué municipio tiene su negocio?", icon: MapPin, opciones: [] },
+  { campo: "empleados", voz: "¿Alguien trabaja con usted y le paga?", icon: Users, opciones: SI_NO("tiene_empleados") },
+  { campo: "regulado", voz: "¿Vende comida o algo de salud?", icon: UtensilsCrossed, opciones: SI_NO("rubro_regulado") },
 ];
 
 const ACUSES = ["Muy bien.", "Perfecto.", "Entendido.", "Gracias."];
@@ -155,7 +155,7 @@ export default function Llamada() {
       setEscuchando(false);
       if (!activa.current) return;
       if (!t) {
-        await decir("No te escuché. Tocá el micrófono y hablá, o tocá un botón.");
+        await decir("No le escuché. Toque el micrófono y hable, o toque un botón.");
         return;
       }
       await procesar(i, t);
@@ -166,8 +166,8 @@ export default function Llamada() {
         setSinMic(true);
         await decir(
           m === "red"
-            ? "No pude usar el micrófono. Tocá un botón para responder."
-            : "No tengo permiso para usar el micrófono. Tocá un botón para responder."
+            ? "No pude usar el micrófono. Toque un botón para responder."
+            : "No tengo permiso para usar el micrófono. Toque un botón para responder."
         );
       }
     }
@@ -191,11 +191,11 @@ export default function Llamada() {
     if (!datos) {
       intentos.current[i]++;
       if (intentos.current[i] < 2) {
-        await decir("Perdoná, no te entendí bien.");
+        await decir("Perdone, no le entendí bien.");
         return preguntar(i);
       }
       return decir(
-        PREGUNTAS[i].opciones.length ? "No te entendí. Tocá uno de los botones." : "No te entendí. Escribilo, por favor."
+        PREGUNTAS[i].opciones.length ? "No le entendí. Toque uno de los botones." : "No le entendí. Escríbalo, por favor."
       ).then(() => setEscribir(PREGUNTAS[i].opciones.length === 0));
     }
     await responder(i, datos);
@@ -216,7 +216,7 @@ export default function Llamada() {
 
   async function terminar() {
     setFase("guardando");
-    await decir("Gracias. Estoy armando tu ruta.");
+    await decir("Gracias. Estoy armando su ruta.");
     const p = perfil.current;
     const giro = p.giro ?? "mi negocio";
     const completo: Perfil = {
@@ -229,14 +229,14 @@ export default function Llamada() {
     };
     try {
       const { pasos } = await crearRuta(completo);
-      const frase = `Listo, ya tenés tu ruta. Son ${pasos.length} pasos. El primero es: ${pasos[0].titulo}. Tocá el botón azul para ver tu ruta.`;
+      const frase = `Listo, ya tiene su ruta. Son ${pasos.length} pasos. El primero es: ${pasos[0].titulo}. Toque el botón azul para ver su ruta.`;
       setResultado({ pasos, frase });
       setFase("fin");
       await decir(frase);
     } catch (e) {
       setError(e instanceof Error ? e.message : "No se pudo guardar");
       setFase("fin");
-      await decir("Perdoná, hubo un problema al guardar tu ruta. Probá otra vez.");
+      await decir("Perdone, hubo un problema al guardar su ruta. Pruebe otra vez.");
     }
     activa.current = false;
   }
@@ -252,7 +252,7 @@ export default function Llamada() {
     setEscribir(!puedeEscuchar);
     setFase("llamada");
     (async () => {
-      await decir("Hola, soy Ana, tu asesora de Formalízate. Te voy a hacer cinco preguntas cortas. Podés hablar o tocar los botones.");
+      await decir("Hola, soy Ana, su asesora de Forma. Le voy a hacer cinco preguntas cortas. Puede hablar o tocar los botones.");
       await preguntar(0);
     })();
   }
@@ -285,26 +285,13 @@ export default function Llamada() {
 
   /* ---------- Pantallas ---------- */
 
-  const Avatar = ({ grande = false }: { grande?: boolean }) => (
-    <div className="relative">
-      {hablando && <span className="absolute inset-0 animate-ping rounded-full bg-brand/20" />}
-      <div
-        className={cn(
-          "relative grid place-items-center rounded-full bg-brand text-white",
-          grande ? "size-32" : "size-24"
-        )}
-      >
-        <Headset className={grande ? "size-14" : "size-11"} strokeWidth={1.25} />
-      </div>
-    </div>
-  );
 
   if (fase === "inicio")
     return (
       <div className="mx-auto flex max-w-md flex-col items-center py-6 text-center">
-        <Avatar grande />
-        <h1 className="mt-6 text-2xl font-semibold tracking-tight">Ana, asesora de Formalízate</h1>
-        <p className="mt-2 text-muted-foreground">Te hago 5 preguntas. Dura 2 minutos.</p>
+        <Avatar grande hablando={hablando} />
+        <h1 className="mt-6 text-2xl font-semibold tracking-tight">Ana, asesora de Forma</h1>
+        <p className="mt-2 text-muted-foreground">Le hago 5 preguntas. Dura 2 minutos.</p>
         <button
           onClick={llamar}
           aria-label="Llamar"
@@ -315,7 +302,7 @@ export default function Llamada() {
         <p className="mt-3 text-sm font-medium">Llamar</p>
         {!puedeHablar && (
           <p className="mt-6 text-sm text-muted-foreground">
-            Este navegador no puede hablar. Vas a ver las preguntas escritas y botones para responder.
+            Este navegador no puede hablar. Va a ver las preguntas escritas y botones para responder.
           </p>
         )}
       </div>
@@ -352,7 +339,7 @@ export default function Llamada() {
         <div className="flex flex-col items-center py-6 text-center">
           {error ? (
             <>
-              <h1 className="text-2xl font-semibold tracking-tight">No se pudo guardar tu ruta</h1>
+              <h1 className="text-2xl font-semibold tracking-tight">No se pudo guardar su ruta</h1>
               <p className="mt-2 text-sm text-destructive">{error}</p>
               <button onClick={llamar} className={cn(buttonVariants(), "mt-6 h-12 gap-2 px-6 text-base")}>
                 <Phone className="size-5" strokeWidth={1.75} /> Llamar otra vez
@@ -363,7 +350,7 @@ export default function Llamada() {
               <div className="grid size-24 place-items-center rounded-full bg-brand text-white">
                 <Check className="size-12" strokeWidth={1.75} />
               </div>
-              <h1 className="mt-5 text-3xl font-semibold tracking-tight">Tu ruta está lista</h1>
+              <h1 className="mt-5 text-3xl font-semibold tracking-tight">Su ruta está lista</h1>
               <p className="mt-2 text-lg text-muted-foreground">
                 <span className="font-semibold tabular-nums text-foreground">{resultado?.pasos.length}</span> pasos
               </p>
@@ -377,7 +364,7 @@ export default function Llamada() {
                     activa.current = true;
                     decir(resultado.frase).then(() => (activa.current = false));
                   }}
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline"
+                  className="mt-2 inline-flex h-11 items-center gap-2 px-3 text-sm font-medium text-brand hover:underline"
                 >
                   <RotateCcw className="size-4" /> Escuchar otra vez
                 </button>
@@ -394,8 +381,8 @@ export default function Llamada() {
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-12rem)] max-w-md flex-col items-center text-center">
       <div className="flex flex-col items-center">
-        <Avatar />
-        <p className="mt-4 font-semibold">Ana · Formalízate</p>
+        <Avatar hablando={hablando} />
+        <p className="mt-4 font-semibold">Ana · Forma</p>
         <p className="text-sm tabular-nums text-muted-foreground">{reloj(segundos)}</p>
       </div>
 
@@ -410,12 +397,12 @@ export default function Llamada() {
         {fase === "guardando" ? (
           <div className="flex flex-col items-center gap-3 text-muted-foreground">
             <Loader2 className="size-10 animate-spin text-brand" strokeWidth={1.5} />
-            <p>Armando tu ruta…</p>
+            <p>Armando su ruta…</p>
           </div>
         ) : (
           <>
-            <div className="flex items-center gap-3">
-              <PreguntaIcon className="size-8 shrink-0 text-brand" strokeWidth={1.5} aria-hidden />
+            <div className="flex flex-col items-center gap-3">
+              <PreguntaIcon className="size-9 shrink-0 text-brand" strokeWidth={1.5} aria-hidden />
               <p className="text-xl font-semibold leading-snug">{pregunta.voz}</p>
             </div>
 
@@ -425,7 +412,7 @@ export default function Llamada() {
               ) : oido ? (
                 `“${oido}”`
               ) : escuchando ? (
-                "Te escucho…"
+                "Le escucho…"
               ) : (
                 ""
               )}
@@ -456,8 +443,8 @@ export default function Llamada() {
                   value={texto}
                   onChange={(e) => setTexto(e.target.value)}
                   list={pregunta.campo === "municipio" ? "municipios-llamada" : undefined}
-                  placeholder={pregunta.campo === "municipio" ? "Ej: Soyapango" : "Escribí tu respuesta"}
-                  aria-label="Tu respuesta"
+                  placeholder={pregunta.campo === "municipio" ? "Ej: Soyapango" : "Escriba su respuesta"}
+                  aria-label="Su respuesta"
                   className="h-12 flex-1 rounded-md border border-input bg-white px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
                 />
                 <datalist id="municipios-llamada">
@@ -499,7 +486,7 @@ export default function Llamada() {
               {escuchando && <span className="absolute inset-0 animate-ping rounded-full bg-brand/25" />}
               <Mic className="relative size-10" strokeWidth={1.5} />
             </button>
-            <span className="text-xs font-medium">{escuchando ? "Te escucho" : "Hablar"}</span>
+            <span className="text-xs font-medium">{escuchando ? "Le escucho" : "Hablar"}</span>
           </div>
         ) : (
           <ControlRedondo etiqueta="Escribir" onClick={() => setEscribir(true)} grande>
@@ -517,6 +504,17 @@ export default function Llamada() {
           </button>
           <span className="text-xs font-medium">Colgar</span>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function Avatar({ grande = false, hablando }: { grande?: boolean; hablando: boolean }) {
+  return (
+    <div className="relative">
+      {hablando && <span className="absolute inset-0 animate-ping rounded-full bg-brand/20" />}
+      <div className={cn("relative grid place-items-center rounded-full bg-brand text-white", grande ? "size-32" : "size-24")}>
+        <Headset className={grande ? "size-14" : "size-11"} strokeWidth={1.25} />
       </div>
     </div>
   );

@@ -110,10 +110,10 @@ export default function Gobierno() {
             const t = s.pendientes + s.completados;
             return (
               <li key={s.institucion + s.titulo} className="grid gap-2 px-5 py-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-center sm:gap-6">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <IconoInstitucion nombre={s.institucion} className="text-muted-foreground" />
+                <div className="flex min-w-0 items-start gap-2.5">
+                  <IconoInstitucion nombre={s.institucion} className="mt-0.5 text-muted-foreground" />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium">{s.titulo}</p>
+                    <p className="text-sm font-medium leading-snug">{s.titulo}</p>
                     <p className="text-xs text-muted-foreground">{s.institucion}</p>
                   </div>
                 </div>

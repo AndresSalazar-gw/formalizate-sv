@@ -50,6 +50,16 @@ export default function Asesor() {
   const [texto, setTexto] = useState("");
   const [pensando, setPensando] = useState(false);
   const fin = useRef<HTMLDivElement>(null);
+  // Alto visible real: en móvil se achica cuando sale el teclado.
+  const [altoVisible, setAltoVisible] = useState<number | null>(null);
+
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const medir = () => setAltoVisible(vv.height);
+    vv.addEventListener("resize", medir);
+    return () => vv.removeEventListener("resize", medir);
+  }, []);
 
   useEffect(() => {
     (async () => {
@@ -68,7 +78,11 @@ export default function Asesor() {
     })();
   }, []);
 
-  useEffect(() => fin.current?.scrollIntoView({ behavior: "smooth" }), [msgs, pensando]);
+  useEffect(() => {
+    // Con llaves: en Chrome reciente scrollIntoView() devuelve una Promise,
+    // y React la tomaría como función de limpieza ("destroy is not a function").
+    fin.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [msgs, pensando]);
 
   async function enviar(contenido: string) {
     contenido = contenido.trim();
@@ -89,28 +103,31 @@ export default function Asesor() {
       setMsgs([...nuevos, { rol: "assistant", contenido: respuesta }]);
       if (negocioId) await sb.from("mensajes").insert({ negocio_id: negocioId, rol: "assistant", contenido: respuesta });
     } catch {
-      setMsgs([...nuevos, { rol: "assistant", contenido: "Ups, no pude responder. Probá de nuevo." }]);
+      setMsgs([...nuevos, { rol: "assistant", contenido: "Ups, no pude responder. Pruebe de nuevo." }]);
     } finally {
       setPensando(false);
     }
   }
 
   return (
-    <div className="mx-auto flex h-[calc(100dvh-11rem)] max-w-3xl flex-col sm:h-[calc(100dvh-13rem)]">
+    <div
+      className="mx-auto flex h-[calc(100dvh-11rem)] min-h-80 max-w-3xl flex-col sm:h-[calc(100dvh-13rem)]"
+      style={altoVisible ? { height: `max(20rem, calc(${altoVisible}px - 9rem))` } : undefined}
+    >
       <header className="border-b border-border pb-4">
         <h1 className="text-2xl font-semibold tracking-tight">Asesor</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {negocio
-            ? `Respuestas según la ruta de ${negocio.nombre}.`
-            : "Hacé el diagnóstico para recibir respuestas según tu negocio."}
+            ? "Respuestas según la ruta de su negocio."
+            : "Haga el diagnóstico para recibir respuestas según su negocio."}
         </p>
       </header>
 
       <div className="flex-1 space-y-5 overflow-y-auto py-6 pr-1">
         {msgs.length === 0 && (
           <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
-            Preguntá sobre cualquier trámite de tu ruta: qué es, dónde se hace y qué documentos llevar. Para temas legales
-            o contables complejos te vamos a recomendar validar con un notario o contador.
+            Pregunte sobre cualquier trámite de su ruta: qué es, dónde se hace y qué documentos llevar. Para temas legales
+            o contables complejos le vamos a recomendar validar con un notario o contador.
           </p>
         )}
         {msgs.map((m, i) =>
@@ -120,7 +137,7 @@ export default function Asesor() {
             </div>
           ) : (
             <div key={i} className="max-w-[92%] border-l-2 border-brand/30 pl-4 text-sm leading-relaxed text-foreground">
-              <p className="mb-1.5 text-xs font-medium text-brand">Formalízate</p>
+              <p className="mb-1.5 text-xs font-medium text-brand">Forma</p>
               <Texto t={m.contenido} />
             </div>
           )
@@ -140,7 +157,7 @@ export default function Asesor() {
               key={s}
               onClick={() => enviar(s)}
               disabled={pensando}
-              className="shrink-0 rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-brand/40 hover:text-brand disabled:opacity-50"
+              className="h-11 shrink-0 rounded-md border border-border px-3 text-sm text-muted-foreground transition-colors hover:border-brand/40 hover:text-brand disabled:opacity-50"
             >
               {s}
             </button>
@@ -156,8 +173,12 @@ export default function Asesor() {
           <Input
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
-            placeholder="Escribí tu pregunta…"
-            aria-label="Tu pregunta"
+            placeholder="Escriba su pregunta…"
+            aria-label="Su pregunta"
+            onFocus={(e) => {
+              const el = e.currentTarget;
+              setTimeout(() => el.scrollIntoView({ block: "end", behavior: "smooth" }), 300);
+            }}
             className="h-11 bg-white text-base"
           />
           <Button type="submit" disabled={pensando || !texto.trim()} className="size-11" aria-label="Enviar">

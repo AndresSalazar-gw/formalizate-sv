@@ -55,50 +55,50 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Formalízate SV — sobrio e institucional */
+/* Forma — sobrio e institucional */
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
-  --card: #ffffff;
-  --card-foreground: #111827;
-  --popover: #ffffff;
-  --popover-foreground: #111827;
-  --primary: #0f47af;
-  --primary-foreground: #ffffff;
-  --secondary: #f3f4f6;
-  --secondary-foreground: #111827;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
-  --accent: #eef3fb;
-  --accent-foreground: #0f47af;
-  --destructive: #b91c1c;
-  --border: #e5e7eb;
-  --input: #d1d5db;
-  --ring: #0f47af;
-  --chart-1: #0f47af;
-  --chart-2: #c7d5ee;
-  --chart-3: #6b7280;
-  --chart-4: #d1d5db;
-  --chart-5: #111827;
-  --radius: 0.5rem;
-  --sidebar: #f9fafb;
-  --sidebar-foreground: #111827;
-  --sidebar-primary: #0f47af;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eef3fb;
-  --sidebar-accent-foreground: #0f47af;
-  --sidebar-border: #e5e7eb;
-  --sidebar-ring: #0f47af;
+  --background: var(--forma-bg);
+  --foreground: var(--forma-text);
+  --card: var(--forma-surface);
+  --card-foreground: var(--forma-text);
+  --popover: var(--forma-surface);
+  --popover-foreground: var(--forma-text);
+  --primary: var(--forma-primary);
+  --primary-foreground: var(--forma-on-primary);
+  --secondary: var(--forma-support);
+  --secondary-foreground: var(--forma-text);
+  --muted: var(--forma-support);
+  --muted-foreground: var(--forma-text-secondary);
+  --accent: var(--forma-primary-soft);
+  --accent-foreground: var(--forma-primary);
+  --destructive: var(--forma-error);
+  --border: var(--forma-border);
+  --input: var(--forma-control-border);
+  --ring: var(--forma-focus);
+  --chart-1: var(--forma-primary);
+  --chart-2: var(--forma-primary-soft);
+  --chart-3: var(--forma-text-secondary);
+  --chart-4: var(--forma-border);
+  --chart-5: var(--forma-text);
+  --radius: var(--forma-radius-control);
+  --sidebar: var(--forma-bg);
+  --sidebar-foreground: var(--forma-text);
+  --sidebar-primary: var(--forma-primary);
+  --sidebar-primary-foreground: var(--forma-on-primary);
+  --sidebar-accent: var(--forma-primary-soft);
+  --sidebar-accent-foreground: var(--forma-primary);
+  --sidebar-border: var(--forma-border);
+  --sidebar-ring: var(--forma-focus);
 
   /* Marca */
-  --brand: #0f47af;
-  --brand-strong: #0a3480;
-  --brand-soft: #eef3fb;
+  --brand: var(--forma-primary);
+  --brand-strong: var(--forma-focus);
+  --brand-soft: var(--forma-primary-soft);
   /* Acento cálido: SOLO para "siguiente paso" */
-  --warm: #b45309;
-  --warm-strong: #92400e;
-  --warm-soft: #fff7ed;
-  --warm-line: #f59e0b;
+  --warm: var(--forma-warning);
+  --warm-strong: var(--forma-warning);
+  --warm-soft: var(--forma-warning-soft);
+  --warm-line: var(--forma-warning);
 }
 
 @layer base {

@@ -52,7 +52,7 @@ export default function Diagnostico() {
 
   const preguntas = [
     {
-      titulo: "¿Cómo se llama tu negocio y a qué se dedica?",
+      titulo: "¿Cómo se llama su negocio y a qué se dedica?",
       valido: !!p.nombre?.trim() && !!p.giro?.trim(),
       ui: (
         <div className="space-y-3">
@@ -62,17 +62,17 @@ export default function Diagnostico() {
       ),
     },
     {
-      titulo: "¿Vas a operar como persona natural o como sociedad?",
+      titulo: "¿Va a operar como persona natural o como sociedad?",
       valido: !!p.tipo,
       ui: (
         <div className="space-y-3">
-          <Opcion activo={p.tipo === "natural"} onClick={() => setP({ ...p, tipo: "natural" })} titulo="Persona natural" desc="El negocio está a tu nombre. Es lo más común para empezar." />
+          <Opcion activo={p.tipo === "natural"} onClick={() => setP({ ...p, tipo: "natural" })} titulo="Persona natural" desc="El negocio está a su nombre. Es lo más común para empezar." />
           <Opcion activo={p.tipo === "sociedad"} onClick={() => setP({ ...p, tipo: "sociedad" })} titulo="Sociedad" desc="Una empresa con socios (S.A. de C.V. u otra). Requiere escritura ante notario." />
         </div>
       ),
     },
     {
-      titulo: "¿En qué municipio está tu negocio?",
+      titulo: "¿En qué municipio está su negocio?",
       valido: !!p.municipio?.trim(),
       ui: (
         <>
@@ -82,7 +82,7 @@ export default function Diagnostico() {
       ),
     },
     {
-      titulo: "¿Tenés o vas a tener empleados?",
+      titulo: "¿Tiene o va a tener empleados?",
       valido: p.tiene_empleados !== undefined,
       ui: (
         <div className="grid grid-cols-2 gap-3">
@@ -92,7 +92,7 @@ export default function Diagnostico() {
       ),
     },
     {
-      titulo: "¿Vendés comida, bebidas o productos/servicios de salud?",
+      titulo: "¿Vende comida, bebidas o productos/servicios de salud?",
       valido: p.rubro_regulado !== undefined,
       ui: (
         <div className="grid grid-cols-2 gap-3">
@@ -111,7 +111,7 @@ export default function Diagnostico() {
     setError("");
     try {
       const uid = await ensureSession();
-      if (!uid) throw new Error("No se pudo iniciar sesión anónima. Revisá las llaves de Supabase.");
+      if (!uid) throw new Error("No se pudo iniciar sesión anónima. Revise las llaves de Supabase.");
       const perfil = p as Perfil;
       const sb = supabase();
       const { data: neg, error: e1 } = await sb
@@ -166,7 +166,7 @@ export default function Diagnostico() {
         >
           {guardando ? (
             <>
-              <Loader2 className="size-4 animate-spin" /> Armando tu ruta…
+              <Loader2 className="size-4 animate-spin" /> Armando su ruta…
             </>
           ) : (
             <>

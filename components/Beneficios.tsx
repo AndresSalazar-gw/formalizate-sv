@@ -5,22 +5,22 @@ const BENEFICIOS = [
   {
     icon: Receipt,
     titulo: "Venderle a empresas y al gobierno",
-    texto: "Vas a poder dar factura. Las empresas grandes y el gobierno solo le compran a quien da factura.",
+    texto: "Va a poder dar factura. Las empresas grandes y el gobierno solo le compran a quien da factura.",
   },
   {
     icon: HandCoins,
     titulo: "Pedir préstamos en el banco",
-    texto: "Con tu negocio en regla, es más fácil que el banco te preste dinero.",
+    texto: "Con su negocio en regla, es más fácil que el banco le preste dinero.",
   },
   {
     icon: HeartPulse,
-    titulo: "Seguro Social para vos y tus trabajadores",
-    texto: "Tus trabajadores pueden ir al médico del Seguro Social (ISSS). Preguntá cómo inscribirte vos también.",
+    titulo: "Seguro Social para usted y sus trabajadores",
+    texto: "Sus trabajadores pueden ir al médico del Seguro Social (ISSS). Pregunte cómo inscribirse usted también.",
   },
   {
     icon: ShieldCheck,
     titulo: "Trabajar tranquilo, sin multas",
-    texto: "Con todo en regla, evitás multas y que te cierren el negocio.",
+    texto: "Con todo en regla, evitás multas y que le cierren el negocio.",
   },
 ];
 

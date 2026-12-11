@@ -18,9 +18,9 @@ const EJEMPLO = [
 const INSTITUCIONES = ["Hacienda", "CNR", "Alcaldía", "ISSS", "AFP", "Ministerio de Trabajo", "MINSAL", "Notario"];
 
 const COMO = [
-  { icon: FileText, titulo: "Respondé 5 preguntas", texto: "Tipo de negocio, municipio, si tenés empleados y si vendés comida o productos de salud." },
-  { icon: MapPin, titulo: "Recibí tu ruta", texto: "Los trámites que te tocan, en orden, con la institución y los documentos de cada uno." },
-  { icon: Clock3, titulo: "Avanzá a tu ritmo", texto: "Marcá lo que ya hiciste y consultá al asesor cuando tengás dudas." },
+  { icon: FileText, titulo: "Responda 5 preguntas", texto: "Tipo de negocio, municipio, si tiene empleados y si vende comida o productos de salud." },
+  { icon: MapPin, titulo: "Reciba su ruta", texto: "Los trámites que le tocan, en orden, con la institución y los documentos de cada uno." },
+  { icon: Clock3, titulo: "Avance a su ritmo", texto: "Marque lo que ya hiciste y consulte al asesor cuando tenga dudas." },
 ];
 
 export default function Home() {
@@ -30,10 +30,10 @@ export default function Home() {
         <div>
           <p className="text-sm font-medium text-brand">Para emprendedores y MYPES de El Salvador</p>
           <h1 className="mt-3 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
-            Formalizá tu negocio, trámite por trámite.
+            Formalice su negocio, trámite por trámite.
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Te decimos qué trámites te tocan, en qué orden, dónde se hacen y qué papeles llevar. Una pupusería con
+            Le decimos qué trámites le tocan, en qué orden, dónde se hacen y qué papeles llevar. Una pupusería con
             empleados, por ejemplo, completa su ruta en 8 pasos.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -72,19 +72,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
-        <div className="bg-white p-6">
-          <p className="text-4xl font-semibold tabular-nums tracking-tight text-brand">~80 %</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            de los emprendimientos en El Salvador opera en la informalidad: sin acceso a crédito formal, contratos con
-            empresas grandes ni compras públicas.
-          </p>
-        </div>
+      <section className="grid gap-px overflow-hidden rounded-lg border border-border bg-border">
         <div className="bg-white p-6">
           <p className="text-4xl font-semibold tabular-nums tracking-tight text-brand">8</p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             instituciones distintas pueden intervenir en el proceso, cada una con su propia ventanilla y requisitos. Nadie
-            te dice en qué orden ir.
+            le dice en qué orden ir.
           </p>
         </div>
       </section>

@@ -15,7 +15,7 @@ export function Marca() {
     <span className="flex items-center gap-2">
       <span className="grid size-7 place-items-center rounded-md bg-brand text-[13px] font-bold text-white">F</span>
       <span className="font-semibold tracking-tight text-foreground">
-        Formalízate <span className="text-brand">SV</span>
+        Forma
       </span>
     </span>
   );
@@ -26,7 +26,7 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-white">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
-        <Link href="/" aria-label="Inicio">
+        <Link href="/" aria-label="Inicio" className="flex h-11 items-center">
           <Marca />
         </Link>
         <nav className="flex gap-1 text-sm">
@@ -38,7 +38,7 @@ export default function Nav() {
                 href={href}
                 aria-current={activo ? "page" : undefined}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:text-foreground",
+                  "flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-md px-2.5 text-muted-foreground transition-colors hover:text-foreground",
                   activo && "bg-brand-soft font-medium text-brand hover:text-brand"
                 )}
               >

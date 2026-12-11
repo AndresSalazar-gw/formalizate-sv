@@ -28,7 +28,7 @@ export function BotonEscuchar({ texto, className, etiqueta = "Escuchar" }: { tex
       onClick={tocar}
       aria-label={sonando ? "Parar" : etiqueta}
       className={cn(
-        "inline-flex h-10 items-center gap-2 rounded-md border px-3 text-sm font-medium transition-colors",
+        "inline-flex h-11 items-center gap-2 rounded-md border px-3 text-sm font-medium transition-colors",
         sonando ? "border-brand bg-brand text-white" : "border-border bg-white text-brand hover:border-brand/40 hover:bg-brand-soft",
         className
       )}

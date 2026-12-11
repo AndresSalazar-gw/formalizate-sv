@@ -27,20 +27,20 @@ function demo(negocio: Perfil | null, pasos: Paso[]) {
   const sig = pendientes[0];
   if (!negocio || !sig) {
     return negocio
-      ? "Ya marcaste todos tus trámites como hechos.\n\n- Guardá copias de todos tus registros y solvencias.\n- Recordá declarar IVA y renta en las fechas que indique Hacienda.\n\n**Siguiente paso:** validá con un contador tus obligaciones mensuales."
-      : "Para orientarte mejor, primero hacé el diagnóstico de tu negocio.\n\n**Siguiente paso:** andá a “Empezar mi ruta” y respondé las 5 preguntas.";
+      ? "Ya marcó todos sus trámites como hechos.\n\n- Guarde copias de todos sus registros y solvencias.\n- Recuerde declarar IVA y renta en las fechas que indique Hacienda.\n\n**Siguiente paso:** valide con un contador sus obligaciones mensuales."
+      : "Para orientarte mejor, primero haga el diagnóstico de su negocio.\n\n**Siguiente paso:** vaya a “Empezar mi ruta” y responda las 5 preguntas.";
   }
-  return `*(Modo demo: respuesta basada en tu ruta)*
+  return `*(Modo demo: respuesta basada en su ruta)*
 
-Para **${negocio.nombre}** te quedan **${pendientes.length}** trámite(s). El que sigue es:
+Para **${negocio.nombre}** le quedan **${pendientes.length}** trámite(s). El que sigue es:
 
 - **${sig.titulo}** — se hace en **${sig.institucion}**.
-- Llevá:
+- Lleve:
 ${(sig.documentos ?? []).map((d) => `  - ${d}`).join("\n")}
-- Sacá copias y llevá originales para confrontar.
+- Saque copias y lleve originales para confrontar.
 - Costos y plazos pueden variar: confirmalos en el sitio oficial de ${sig.institucion}.
 
-**Siguiente paso:** reuní los documentos de arriba y, cuando lo tengas, marcalo como hecho en tu ruta.`;
+**Siguiente paso:** reúna los documentos de arriba y, cuando lo tengas, márquelo como hecho en su ruta.`;
 }
 
 export async function POST(req: Request) {

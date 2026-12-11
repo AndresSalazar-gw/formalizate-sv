@@ -1,4 +1,4 @@
-# Formalízate SV
+# Forma
 
 Asesor con IA que guía a emprendedores y MYPES de El Salvador a formalizar su negocio, paso a paso y en lenguaje sencillo.
 
@@ -20,7 +20,7 @@ Next.js (App Router, TypeScript), Tailwind CSS, shadcn/ui, Supabase (auth anóni
 
 ```bash
 npm install
-cp .env.example .env.local   # y completá los valores
+cp .env.example .env.local   # y complete los valores
 npm run dev
 ```
 
@@ -32,4 +32,4 @@ Variables de entorno:
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Llave publicable de Supabase |
 | `OPENAI_API_KEY` | Opcional. Sin ella, el asesor responde en modo demo |
 
-> Formalízate SV orienta; no sustituye asesoría legal ni contable.
+> Forma orienta; no sustituye asesoría legal ni contable.

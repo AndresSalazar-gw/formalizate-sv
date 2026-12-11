@@ -23,7 +23,7 @@ type PasoBase = Omit<Paso, "orden" | "estado" | "negocio_id" | "id">;
 
 const NOTARIO: PasoBase = {
   institucion: "Notario",
-  titulo: "Ir con un notario para crear tu empresa con tus socios",
+  titulo: "Ir con un notario para crear su empresa con sus socios",
   documentos: [
     "El DUI de cada socio",
     "El nombre que le quieren poner a la empresa",
@@ -34,9 +34,9 @@ const NOTARIO: PasoBase = {
 
 const CNR_CREA: PasoBase = {
   institucion: "CNR",
-  titulo: "Inscribir tu empresa en el CNR (por internet, en Crea Empresa)",
+  titulo: "Inscribir su empresa en el CNR (por internet, en Crea Empresa)",
   documentos: [
-    "El papel que te dio el notario (escritura)",
+    "El papel que le dio el notario (escritura)",
     "El DUI de quien representa a la empresa",
     "El formulario de Crea Empresa lleno",
   ],
@@ -44,41 +44,41 @@ const CNR_CREA: PasoBase = {
 
 const HACIENDA_NIT = (tipo: Perfil["tipo"]): PasoBase => ({
   institucion: "Hacienda",
-  titulo: "Sacar tu número para pagar impuestos (NIT y NRC)",
+  titulo: "Sacar su número para pagar impuestos (NIT y NRC)",
   documentos:
     tipo === "natural"
       ? [
-          "Tu DUI (también sirve como NIT)",
-          "Un recibo de agua o luz con tu dirección",
-          "El formulario F-210 (te lo dan en Hacienda)",
+          "Su DUI (también sirve como NIT)",
+          "Un recibo de agua o luz con su dirección",
+          "El formulario F-210 (le lo dan en Hacienda)",
         ]
       : [
           "El papel del notario ya inscrito en el CNR",
           "El DUI de quien representa a la empresa",
           "El papel que dice quién representa a la empresa (credencial)",
-          "El formulario F-210 (te lo dan en Hacienda)",
+          "El formulario F-210 (le lo dan en Hacienda)",
         ],
 });
 
 const CNR_MATRICULA: PasoBase = {
   institucion: "CNR",
-  titulo: "Registrar tu negocio en el CNR (matrícula)",
+  titulo: "Registrar su negocio en el CNR (matrícula)",
   documentos: [
     "La solicitud de registro del negocio",
-    "Tu número para pagar impuestos (NIT y NRC)",
-    "Cuánto tiene tu negocio al empezar (te lo hace un contador)",
+    "Su número para pagar impuestos (NIT y NRC)",
+    "Cuánto tiene su negocio al empezar (le lo hace un contador)",
     "El recibo de pago del registro",
   ],
 };
 
 const ALCALDIA = (municipio: string): PasoBase => ({
   institucion: "Alcaldía",
-  titulo: `Registrar tu negocio en la alcaldía de ${municipio || "tu municipio"}`,
+  titulo: `Registrar su negocio en la alcaldía de ${municipio || "su municipio"}`,
   documentos: [
     "La solicitud de la alcaldía",
-    "Tu DUI",
-    "La dirección de tu negocio",
-    "Constancia de que no debés a la alcaldía (si te la piden)",
+    "Su DUI",
+    "La dirección de su negocio",
+    "Constancia de que no debe a la alcaldía (si le la piden)",
   ],
 });
 
@@ -86,36 +86,36 @@ const FACTURACION: PasoBase = {
   institucion: "Hacienda",
   titulo: "Empezar a dar facturas (factura electrónica)",
   documentos: [
-    "Tu número para pagar impuestos (NIT y NRC)",
-    "Tu usuario y clave de la página de Hacienda",
+    "Su número para pagar impuestos (NIT y NRC)",
+    "Su usuario y clave de la página de Hacienda",
     "Un sistema o app para hacer facturas",
   ],
 };
 
 const ISSS: PasoBase = {
   institucion: "ISSS",
-  titulo: "Inscribirte en el Seguro Social (ISSS) como patrono",
+  titulo: "Inscribirse en el Seguro Social (ISSS) como patrono",
   documentos: [
     "El formulario del Seguro Social",
-    "Tu número para pagar impuestos (NIT y NRC)",
-    "Tu DUI",
-    "La lista de tus trabajadores",
+    "Su número para pagar impuestos (NIT y NRC)",
+    "Su DUI",
+    "La lista de sus trabajadores",
   ],
 };
 
 const AFP: PasoBase = {
   institucion: "AFP",
-  titulo: "Inscribir a tus trabajadores en una AFP (para su pensión)",
-  documentos: ["El formulario de la AFP", "Tu NIT", "La lista de tus trabajadores con su DUI"],
+  titulo: "Inscribir a sus trabajadores en una AFP (para su pensión)",
+  documentos: ["El formulario de la AFP", "Su NIT", "La lista de sus trabajadores con su DUI"],
 };
 
 const MINTRAB: PasoBase = {
   institucion: "Ministerio de Trabajo",
-  titulo: "Avisar al Ministerio de Trabajo que tenés trabajadores",
+  titulo: "Avisar al Ministerio de Trabajo que tiene trabajadores",
   documentos: [
     "La solicitud del Ministerio de Trabajo",
-    "Tu NIT y el registro del CNR",
-    "Tu número del Seguro Social (número patronal)",
+    "Su NIT y el registro del CNR",
+    "Su número del Seguro Social (número patronal)",
   ],
 };
 
@@ -124,7 +124,7 @@ const MINSAL: PasoBase = {
   titulo: "Sacar el permiso de salud (MINSAL)",
   documentos: [
     "La solicitud del permiso de salud",
-    "Un dibujo de dónde queda tu local (croquis)",
+    "Un dibujo de dónde queda su local (croquis)",
     "La constancia de salud de quienes trabajan",
     "Constancia de fumigación del local",
   ],
@@ -157,10 +157,10 @@ export const INSTITUCION_HABLADA: Record<string, string> = {
 export function pasoEnVoz(p: Paso) {
   const donde = INSTITUCION_HABLADA[p.institucion] ?? p.institucion;
   const docs = (p.documentos ?? []).join(". ");
-  return `Paso ${p.orden}. ${p.titulo}. Esto se hace en ${donde}. Tenés que llevar: ${docs}.`;
+  return `Paso ${p.orden}. ${p.titulo}. Esto se hace en ${donde}. Tiene que llevar: ${docs}.`;
 }
 
 export const SYSTEM_PROMPT =
-  "Sos Formalízate, asesor para emprendedores en El Salvador. Hablás claro, sin jerga. Guiás la formalización paso a paso según el perfil del negocio: qué es cada trámite, dónde se hace y qué documentos llevar. No inventes costos ni plazos exactos; si no estás seguro, decilo y remití a la fuente oficial. En temas legales o contables complejos, orientá y recomendá validar con notario o contador. Respuestas cortas con viñetas y un 'Siguiente paso' al final. Usá voseo salvadoreño (vos, tenés, andá). " +
-  "Muchas personas que te consultan leen poco o no saben leer, y tus respuestas se pueden escuchar en voz alta: usá palabras de nivel primaria, frases de menos de 15 palabras y como máximo 5 viñetas. " +
-  "Si usás una sigla o palabra técnica, explicala primero con palabras simples, por ejemplo: 'tu número para pagar impuestos (NRC)'. Nunca digas 'persona natural' ni 'persona jurídica': decí 'trabajás solo' o 'con socios'.";
+  "Usted es Forma, asesor para emprendedores en El Salvador. Habla claro, sin jerga, y siempre trata a la persona de 'usted'. Guía la formalización paso a paso según el perfil del negocio: qué es cada trámite, dónde se hace y qué documentos llevar. No invente costos ni plazos exactos; si no está seguro, dígalo y remita a la fuente oficial. En temas legales o contables complejos, oriente y recomiende validar con notario o contador. Respuestas cortas con viñetas y un 'Siguiente paso' al final. " +
+  "Muchas personas que le consultan leen poco o no saben leer, y sus respuestas se pueden escuchar en voz alta: use palabras de nivel primaria, frases de menos de 15 palabras y como máximo 5 viñetas. " +
+  "Si usa una sigla o palabra técnica, explíquela primero con palabras simples, por ejemplo: 'su número para pagar impuestos (NRC)'. Nunca diga 'persona natural' ni 'persona jurídica': diga 'trabaja solo' o 'con socios'.";
